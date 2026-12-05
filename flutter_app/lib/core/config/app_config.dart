@@ -1,7 +1,7 @@
 class AppConfig {
   static const String apiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://your-domain.com/api/v1',
+    defaultValue: 'https://zud-production.up.railway.app/api/v1',
   );
   static const String apiAccessKey = String.fromEnvironment(
     'API_ACCESS_KEY',
