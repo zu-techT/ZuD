@@ -26,7 +26,6 @@ export default function InstallPage() {
     window.__setInstallStep = (s) => setStep(s);
     api.client.get('/install/status').then((res) => {
       if (res.data?.envMongoUri) {
-        setIsEnvDb(true);
         setFormData((prev) => ({
           ...prev,
           mongoUri: res.data.envMongoUri,
