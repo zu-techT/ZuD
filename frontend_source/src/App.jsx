@@ -220,9 +220,37 @@ function AppContent() {
   );
 }
 
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="min-h-screen bg-cine-dark text-white flex flex-col items-center justify-center p-6 text-center gap-4">
+          <h2 className="text-xl font-bold text-red-400">Something went wrong</h2>
+          <p className="text-xs text-slate-400 max-w-md font-mono break-all">{this.state.error?.message || String(this.state.error)}</p>
+          <button
+            onClick={() => window.location.reload()}
+            className="bg-brand-primary hover:bg-brand-hover text-white font-bold text-xs px-5 py-2.5 rounded-xl cursor-pointer"
+          >
+            Reload Page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
-    <Router>
+    <ErrorBoundary>
+      <Router>
       <AuthProvider>
         <LanguageProvider>
           <Toaster position="top-right" toastOptions={{ style: { background: '#1C1C1C', color: '#fff', border: '1px solid #333' } }} />
@@ -230,5 +258,6 @@ export default function App() {
         </LanguageProvider>
       </AuthProvider>
     </Router>
+    </ErrorBoundary>
   );
 }
