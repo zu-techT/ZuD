@@ -45,16 +45,24 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Ensure Gradle wrapper exists
+      - name: Install Flutter dependencies
+        run: flutter pub get
+
+      - name: Ensure local.properties and Gradle wrapper exist
         working-directory: flutter_app/android
         run: |
+          if [ ! -f ./local.properties ]; then
+            echo "flutter.sdk=$FLUTTER_ROOT" > local.properties
+            if [ -n "${ANDROID_HOME:-}" ]; then
+              echo "sdk.dir=$ANDROID_HOME" >> local.properties
+            elif [ -n "${ANDROID_SDK_ROOT:-}" ]; then
+              echo "sdk.dir=$ANDROID_SDK_ROOT" >> local.properties
+            fi
+          fi
           if [ ! -f ./gradlew ]; then
             gradle wrapper --gradle-version 8.7
           fi
           chmod +x ./gradlew
-
-      - name: Install Flutter dependencies
-        run: flutter pub get
 
       - name: Decode release keystore (optional)
         working-directory: flutter_app/android
