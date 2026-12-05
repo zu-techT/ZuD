@@ -57,16 +57,20 @@ jobs:
         run: flutter pub get
 
       - name: Decode release keystore (optional)
-        if: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.KEY_PROPERTIES != '' }}
         working-directory: flutter_app/android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_PROPERTIES: ${{ secrets.KEY_PROPERTIES }}
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app/upload-keystore.jks
-          printf "%s\n" "${{ secrets.KEY_PROPERTIES }}" > key.properties
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEY_PROPERTIES" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > app/upload-keystore.jks
+            printf "%s\n" "$KEY_PROPERTIES" > key.properties
+          fi
 
       - name: Build Release APKs
         env:
-          INPUT_API_URL: ${{ inputs.api_base_url || vars.API_BASE_URL }}
-          INPUT_API_KEY: ${{ inputs.api_access_key || vars.API_ACCESS_KEY }}
+          INPUT_API_URL: ${{ github.event.inputs.api_base_url || vars.API_BASE_URL }}
+          INPUT_API_KEY: ${{ github.event.inputs.api_access_key || vars.API_ACCESS_KEY }}
         run: |
           DART_DEFINES=""
           if [ -n "$INPUT_API_URL" ]; then
