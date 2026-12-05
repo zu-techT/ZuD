@@ -1,0 +1,51 @@
+================================================================================
+DRAMORA - SHORT DRAMAS, MOVIES & SERIES STREAMING PLATFORM
+RELEASE NOTES & CHANGELOG
+================================================================================
+
+Version 1.0.0 (Initial Commercial Release)
+Release Date: 2026
+Architecture: Unified Full-Stack (Node.js/Express + React Admin/Web + Flutter Mobile)
+Database: MongoDB (Decoupled Schemas)
+
+--------------------------------------------------------------------------------
+1. UNIFIED BACKEND & REST API
+--------------------------------------------------------------------------------
+- High-performance Express.js REST API with modular architecture.
+- Automated First-User Super Admin Rule (the first registered account automatically receives role: 'admin' and isSuperAdmin: true).
+- Cryptographically signed HMAC-SHA256 tokenized streaming URLs with configurable expiration.
+- Anti-hotlinking and referrer protection against scrapers.
+- Multi-tier VIP Subscription engine supporting Stripe, PayPal, Razorpay, and manual bank slip proof verification.
+- Comprehensive CORS security and API key handshake validation.
+
+--------------------------------------------------------------------------------
+2. SUPER ADMIN CMS & AUTOMATION
+--------------------------------------------------------------------------------
+- Comprehensive Media & Short Dramas CMS: Vertical reels management, HD posters, backdrops, genres, cast & crew, multi-server streaming, and trailers.
+- Multi-server player management: Add primary HLS (.m3u8), secondary MP4, and backup embed links per title with automatic player failover.
+- Multi-language subtitle manager (.vtt / .srt) with language labels.
+- TV Series hierarchical catalog: Series -> Seasons -> Episodes with per-episode streaming servers.
+- Monetization Center: Google AdMob configuration (Banner, Interstitial, Rewarded) and Web banner placement with direct sponsor links.
+- User management: Grant VIP, ban users, promote to administrator.
+- Real-time platform analytics: Views counter, likes counter, registered users, and active VIP subscriptions.
+
+--------------------------------------------------------------------------------
+3. FLUTTER MOBILE APPLICATION (ANDROID & IOS)
+--------------------------------------------------------------------------------
+- Clean Architecture (BLoC / Provider state management).
+- Premium Cinema Dark UI Theme with fluid animations and responsive layout.
+- High-performance Video Player with:
+  * Adaptive Bitrate (ABR) HLS resolution switching (1080p, 720p, 480p, Auto).
+  * Multi-language audio track selector.
+  * Multi-language subtitle tracks.
+  * Aspect ratio controls, double-tap seek (10s), and screen lock.
+- Instant search with debounce and advanced category / year filtering.
+- User watchlist, favorites, and profile management.
+- Google AdMob monetization integration with customizable ad intervals.
+
+--------------------------------------------------------------------------------
+4. UNIFIED WEB STREAMING PORTAL
+--------------------------------------------------------------------------------
+- Modern React 19 + Vite + Tailwind CSS responsive web application.
+- Fluid video player with custom controls, shortcuts, and auto-play next episode.
+- User authentication, watchlist management, and multi-profile switcher.

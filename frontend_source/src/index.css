@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Primary Palette (Electric Sapphire & Cyan Glow) */
+  --color-brand-primary: #0ea5e9;
+  --color-brand-hover: #0284c7;
+  --color-brand-accent: #38bdf8;
+  --color-brand-royal: #2563eb;
+  --color-brand-deep: #0369a1;
+  --color-brand-light: #7dd3fc;
+
+  /* Dramora Native Design Tokens */
+  --color-dramora-dark: #07090e;
+  --color-dramora-surface: #0f1424;
+  --color-dramora-card: #13192b;
+  --color-dramora-card-hover: #1c243c;
+  --color-dramora-accent: #f59e0b;
+  --color-dramora-gold: #f59e0b;
+  --color-dramora-muted: #94a3b8;
+  --color-dramora-border: rgba(255, 255, 255, 0.09);
+
+  /* Unified Component Palette (Maps all cine-* classes to Dramora high-contrast theme) */
+  --color-cine-dark: #07090e;
+  --color-cine-surface: #0f1424;
+  --color-cine-card: #13192b;
+  --color-cine-card-hover: #1c243c;
+  --color-cine-red: #0ea5e9;
+  --color-cine-accent: #f59e0b;
+  --color-cine-gold: #f59e0b;
+  --color-cine-muted: #94a3b8;
+  --color-cine-border: rgba(255, 255, 255, 0.09);
+}
+
+body {
+  background-color: #07090e;
+  background-image: 
+    radial-gradient(ellipse 90% 50% at 20% -10%, rgba(14, 165, 233, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 45%, rgba(37, 99, 235, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 80% 50% at 50% 105%, rgba(245, 158, 11, 0.05) 0%, transparent 70%);
+  background-attachment: fixed;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #07090e;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f273d;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0ea5e9;
+}
+
+/* Glow & Glass Utilities */
+.glow-sapphire {
+  box-shadow: 0 0 25px rgba(14, 165, 233, 0.45);
+}
+
+.glow-brand {
+  box-shadow: 0 0 25px rgba(14, 165, 233, 0.45);
+}
+
+.glow-gold {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.45);
+}
+
+.glass-panel {
+  background: rgba(15, 20, 36, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(19, 25, 43, 0.85) 0%, rgba(12, 16, 28, 0.95) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* Form controls enhanced contrast */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="url"],
+select,
+textarea {
+  background-color: #0b0f1a !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+  transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2) !important;
+  outline: none !important;
+}
+
+/* Table surface contrast */
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  background-color: #0d1220;
+  color: #94a3b8;
+}
+
+tr:hover td {
+  background-color: rgba(14, 165, 233, 0.04);
+}

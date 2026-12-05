@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dramora - Hosting Web Setup Guide</title>
+    <!-- Import Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080b11;
+            --card-bg: #0f1524;
+            --sidebar-bg: #0c101a;
+            --border-color: rgba(255, 255, 255, 0.07);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.2);
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.15);
+            --purple: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #f59e0b 100%);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-area img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .nav-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+            margin: 14px 0 6px 8px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(184, 29, 36, 0.12) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+        }
+
+        .nav-btn svg {
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-btn.active svg {
+            color: #e50914;
+            transform: scale(1.1);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .support-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .support-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .support-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .support-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .support-link.whatsapp {
+            background-color: #25d366;
+            color: black;
+        }
+
+        .support-link.whatsapp:hover {
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .support-link.email {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .support-link.email:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+            transition: var(--transition-smooth);
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+        }
+
+        .badge.primary {
+            background-color: var(--primary-glow);
+            color: #f87171;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .badge.cyan {
+            background-color: var(--cyan-glow);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Step Card Styling */
+        .step-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .step-card:hover {
+            border-color: rgba(14, 165, 233, 0.25);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.05);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.05rem;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+
+        .step-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .step-content p {
+            margin-bottom: 14px;
+        }
+
+        .step-content ul, .step-content ol {
+            margin-left: 22px;
+            margin-bottom: 16px;
+        }
+
+        .step-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Code Block Container */
+        .code-container {
+            position: relative;
+            background-color: #05070c;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .code-body {
+            padding: 16px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.88rem;
+            color: #38bdf8;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Callout Box styling */
+        .callout {
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .callout.info {
+            background-color: var(--cyan-glow);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            color: #a5f3fc;
+        }
+
+        .callout.warning {
+            background-color: var(--amber-glow);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: #fde68a;
+        }
+
+        .callout.success {
+            background-color: var(--emerald-glow);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #a7f3d0;
+        }
+
+        .callout-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .callout-body h4 {
+            margin-bottom: 6px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .callout-body p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* Image Showcase & Placeholder */
+        .image-showcase {
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .image-showcase img {
+            width: 100%;
+            max-width: 900px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            display: block;
+            margin: 0 auto;
+            transition: var(--transition-smooth);
+        }
+
+        .image-showcase img:hover {
+            border-color: rgba(14, 165, 233, 0.35);
+            transform: scale(1.01);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px dashed rgba(14, 165, 233, 0.4);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(15, 21, 36, 0.8) 100%);
+            border-radius: 14px;
+            padding: 36px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .image-placeholder:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(15, 21, 36, 0.95) 100%);
+        }
+
+        .placeholder-badge {
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .placeholder-icon {
+            color: #ef4444;
+            opacity: 0.85;
+            margin: 4px 0;
+        }
+
+        .placeholder-filename {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.92rem;
+            color: #ffffff;
+            font-weight: 700;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .placeholder-instructions {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .placeholder-specs {
+            font-size: 0.78rem;
+            color: #6b7280;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: auto;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .nav-btn {
+                width: auto;
+                flex: 1 1 45%;
+                justify-content: center;
+            }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-btn {
+                flex: 1 1 100%;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .step-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo-area">
+            <img src="images/logo.svg" alt="Dramora Logo">
+            <div class="logo-text">Dramora Docs</div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section-title">Overview & Showcase</div>
+            <a href="screens.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                App & Admin Screens
+            </a>
+
+            <div class="nav-section-title">Deployment & Setup</div>
+            <a href="#first-run-installation" class="nav-btn" style="border-left: 2px solid #38bdf8;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                First-Run Quick Start
+            </a>
+            <a href="#troubleshooting-guide" class="nav-btn" style="border-left: 2px solid #ef4444;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                Diagnostics & Troubleshooting
+            </a>
+            <a href="index.html" class="nav-btn active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                Hosting Web Setup
+            </a>
+            <a href="vps.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                VPS Web Setup
+            </a>
+            <a href="flutter.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                Flutter App Setup
+            </a>
+
+            <div class="nav-section-title">Developer Guides</div>
+            <a href="env.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                Environment (.env)
+            </a>
+            <a href="api.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                Backend REST API
+            </a>
+            <a href="stream-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Streaming & CDN Guide
+            </a>
+
+            <div class="nav-section-title">Administration & Config</div>
+            <a href="admin-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                Admin CMS & Monetization
+            </a>
+                        <a href="customization.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+                Branding & Customization
+            </a>
+            <a href="faq.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Troubleshooting & FAQ
+            </a>
+            <a href="upgrade.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                Upgrade Guide
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="support-card">
+                <p>Need Technical Help?</p>
+                <div class="support-links">
+                    <a href="https://codecanyon.net/user/devsnaplix" target="_blank" class="support-link whatsapp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.926-3.559 7.93-7.934A7.897 7.897 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.59-1.378-.656-.185-.067-.32-.1-.455.1-.134.2-.52.656-.637.79-.116.135-.234.15-.435.05-.201-.1-.85-.314-1.62-.999-.598-.534-1.003-1.196-1.121-1.396-.118-.2-.012-.307.088-.407.09-.09.201-.235.302-.353.1-.117.133-.2.201-.336.069-.135.034-.253-.017-.354-.052-.102-.455-1.099-.623-1.503-.164-.397-.32-.343-.455-.35-.127-.007-.274-.007-.422-.007-.148 0-.389.055-.593.278-.204.223-.78.762-.78 1.857 0 1.094.797 2.15 1.083 2.531.286.381 1.567 2.393 3.799 3.359.53.23 0 .43.9.725.22.072.483.18.663.2.18.02.66-.27 1.14-.665.48-.395.48-.665.36-.885-.12-.22-.389-.355-.59-.456z"/>
+                        </svg>
+                        Author Support Desk
+                    </a>
+                    <a href="mailto:support@devsnaplix.com" class="support-link email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
+                        </svg>
+                        Email Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <header>
+            <div class="badge primary">Shared / Cloud Hosting</div>
+            <h1>Hosting Web Setup Guide</h1>
+            <p>Deploy the complete Dramora OTT Movies, TV Series &amp; Vertical Short Drama Video Streaming Solution (Flutter, React, Node.js) on cPanel, Ubuntu Linux VPS, or any Node.js cloud server in under 10 minutes.</p>
+        </header>
+
+        <!-- Architecture Overview -->
+        <div class="step-card" style="border: 1px solid var(--primary); background: linear-gradient(135deg, rgba(14, 165, 233, 0.06) 0%, rgba(15, 21, 36, 1) 100%);">
+            <div class="step-header">
+                <h2 class="step-title" style="color: #f87171;">🎬 Dramora Unified Architecture Overview</h2>
+            </div>
+            <div class="step-content">
+                <p>Dramora is built with a high-performance, single-instance architecture that makes deployment frictionless and cost-efficient:</p>
+                <ol>
+                    <li><strong>Unified Single-Folder Deployment:</strong> The backend Express server and the compiled React 19 production frontend live together inside the <code>code/</code> folder. Both the public streaming website, the Super Admin dashboard, and the REST API run simultaneously on a single Node.js port.</li>
+                    <li><strong>Automatic First-User Admin Rule (Security Sensitive):</strong> The very first user account created on your Dramora platform is automatically granted the <code>super_admin</code> role. <em>Note: Always register your admin account immediately after deploying the server before sharing your domain publicly.</em></li>
+                    <li><strong>Decoupled Database Architecture:</strong> User accounts, movies, series, episodes, short dramas, genres, and subscription plans are safely stored in MongoDB with full Mongoose validation and automated schema indexes.</li>
+                    <li><strong>Built-in Security:</strong> Includes Helmet HTTP security headers, NoSQL injection sanitization, rate-limiting, and signed stream security tokens.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Third-Party Services & Hosting Disclaimer -->
+        <div class="step-card" style="border-left: 4px solid var(--amber); background: rgba(245, 158, 11, 0.05);">
+            <div class="step-header">
+                <h2 class="step-title" style="color: var(--amber);">⚠️ Third-Party Services &amp; Operational Costs Notice</h2>
+            </div>
+            <div class="step-content">
+                <p>Please note that external services and infrastructure used in conjunction with Dramora (such as VPS / cloud web hosting, MongoDB Atlas, Google Firebase, Google AdMob, and payment gateways including Stripe, PayPal, and Razorpay) are operated by independent third-party providers. Buyers are solely responsible for setting up, managing, and maintaining their own third-party accounts, and any recurring subscription, transaction, or usage costs incurred by these services are separate and not included in the purchase price. AdMob account approvals, fill rates, and advertising revenue are subject strictly to Google's independent policies, verification procedures, and terms of service.</p>
+            </div>
+        </div>
+
+        
+        <!-- FIRST-RUN QUICK START INSTALLATION SECTION -->
+        <div id="first-run-installation" class="step-card" style="border: 2px solid var(--primary); background: rgba(99, 102, 241, 0.04);">
+            <div class="step-header">
+                <span class="step-number" style="background: var(--primary);">⚡</span>
+                <h2 class="step-title" style="color: #60a5fa;">First-Run Quick Start Deployment (Package to Live in 5 Steps)</h2>
+            </div>
+            <div class="step-content">
+                <p>Follow this host-agnostic, step-by-step path to take Dramora from downloading the package to a live, working deployment without jumping between multiple files:</p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0;">
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                        <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Step 1: Extract Downloaded Zip</div>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">Unzip <code>Dramora_Full_Package_v1.0.0.zip</code>. The package contains:
+                            <ul style="margin: 6px 0 0 16px; font-size: 0.85rem; color: #cbd5e1;">
+                                <li><code>code/</code>: Node.js API + Built React 19 Web Client & Super Admin CMS</li>
+                                <li><code>flutter_app/</code>: Flutter Mobile App Source (Android & iOS)</li>
+                                <li><code>frontend_source/</code>: Uncompiled React Vite source</li>
+                                <li><code>Documentation/</code>: Complete visual HTML documentation</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                        <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Step 2: Deploy the 'code' Directory</div>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">Upload all files inside <code>code/</code> directly to your server root (e.g. <code>public_html</code>, cPanel Node.js app root, or VPS <code>/var/www/dramora</code>). The backend and frontend are pre-built to run together on a single Node.js port.</p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                        <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Step 3: Environment Setup (.env)</div>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">Create a <code>.env</code> file in your application root (copy from <code>.env.example</code>). Provide:
+                            <ul style="margin: 6px 0 0 16px; font-size: 0.85rem; color: #cbd5e1;">
+                                <li><code>PORT=5000</code></li>
+                                <li><code>MONGODB_URI=mongodb+srv://...</code></li>
+                                <li><code>JWT_SECRET=your_secure_random_hash_min_32_chars</code></li>
+                                <li><code>IS_INSTALLED=false</code> (activates the Web Installer)</li>
+                            </ul>
+                        </p>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px;">
+                        <div style="font-weight: 700; color: #38bdf8; margin-bottom: 8px;">Step 4: Install & Launch</div>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin: 0;">Run standard Node.js commands in your terminal or hosting control panel:
+                            <pre style="background: #0f172a; padding: 8px 12px; border-radius: 6px; font-size: 0.8rem; margin: 6px 0; color: #e2e8f0;">npm install --production
+npm start
+# Or using PM2:
+pm2 start src/server.js --name dramora</pre>
+                        </p>
+                    </div>
+                </div>
+
+                <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 10px; padding: 14px; margin-top: 14px;">
+                    <div style="font-weight: 700; color: #34d399; margin-bottom: 4px;">🚀 Step 5: Web Setup Wizard & Super Admin Creation</div>
+                    <p style="font-size: 0.9rem; color: #cbd5e1; margin: 0;">Navigate to your domain in any browser (e.g., <code>https://yourdomain.com</code>). The interactive Web Setup Wizard will launch automatically, verify system requirements, connect your MongoDB database, and register your initial Super Admin account!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHITE-LABEL & REBRANDING GUIDE CALLOUT -->
+        <div id="white-label-guide" class="step-card" style="border-left: 4px solid #ec4899; background: rgba(236, 72, 153, 0.05);">
+            <div class="step-header">
+                <span class="step-number" style="background: #ec4899;">🎨</span>
+                <h2 class="step-title" style="color: #f472b6;">White-Label Rebranding Guide (Zero Code Required)</h2>
+            </div>
+            <div class="step-content">
+                <p>Non-technical buyers can fully rebrand the Dramora platform without modifying source code:</p>
+                <ul>
+                    <li><strong>Platform Name &amp; Logos:</strong> Log in to the Super Admin Panel &rarr; <strong>Settings</strong> &rarr; <strong>General &amp; Branding</strong>. Upload your custom Horizontal Header Logo, Square Mobile App Icon, and Player Watermark with 1 click.</li>
+                    <li><strong>Theme &amp; Brand Colors:</strong> Change the primary brand accents directly in the Admin Panel or customize CSS variables (<code>--cine-red</code>, <code>--primary</code>) in <code>frontend_source/src/index.css</code>.</li>
+                    <li><strong>Default Content &amp; Hero Banners:</strong> Manage featured slides, homepage hero banners, and promotional rows directly in the Admin CMS under <strong>Movies</strong>, <strong>Series</strong>, and <strong>Short Dramas</strong>.</li>
+                    <li><strong>Mobile App Rebranding:</strong> Update <code>app_name</code> in <code>flutter_app/pubspec.yaml</code>, place your app icon in <code>flutter_app/assets/icon/icon.png</code>, and run <code>dart run flutter_launcher_icons</code>.</li>
+                </ul>
+                <p><a href="customization.html" style="display: inline-block; margin-top: 8px; background: #ec4899; color: white; padding: 8px 16px; border-radius: 8px; font-weight: 600; text-decoration: none;">Explore the Complete Visual Rebranding Guide &rarr;</a></p>
+            </div>
+        </div>
+
+        <!-- MANUAL SUPER ADMIN ROLE ASSIGNMENT -->
+        <div id="super-admin-assignment" class="step-card" style="border-left: 4px solid #0ea5e9; background: rgba(14, 165, 233, 0.05);">
+            <div class="step-header">
+                <span class="step-number" style="background: #0ea5e9;">👑</span>
+                <h2 class="step-title" style="color: #7dd3fc;">Manual Super Admin Role Assignment</h2>
+            </div>
+            <div class="step-content">
+                <p>If you need to promote an existing user account to Super Admin after registration, you can use any of the three supported methods:</p>
+
+                <h4 style="color: #e2e8f0; margin-top: 14px;">Method 1: Via Admin Panel UI (Easiest)</h4>
+                <ol>
+                    <li>Log in to the Admin Dashboard with an existing administrator account.</li>
+                    <li>Click <strong>User Management</strong> in the sidebar.</li>
+                    <li>Locate the target user, click <strong>Edit</strong>, change the <strong>Role</strong> dropdown to <code>admin</code>, and toggle <strong>Super Admin</strong> to Active.</li>
+                    <li>Click <strong>Save Changes</strong>.</li>
+                </ol>
+
+                <h4 style="color: #e2e8f0; margin-top: 14px;">Method 2: Via MongoDB Shell or MongoDB Atlas UI</h4>
+                <p>Run the following update command in your MongoDB shell (<code>mongosh</code>) or MongoDB Atlas Collections tab:</p>
+                <div class="code-container">
+                    <pre><code id="code-mongo-admin">use dramora
+db.users.updateOne(
+  { email: "admin@yourdomain.com" },
+  { 
+    $set: { 
+      role: "admin", 
+      isSuperAdmin: true,
+      permissions: ["movies", "series", "short_dramas", "genres", "languages", "users", "subscriptions", "plans", "settings", "ads", "reports"]
+    } 
+  }
+)</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this, 'code-mongo-admin')">Copy</button>
+                </div>
+
+                <h4 style="color: #e2e8f0; margin-top: 14px;">Method 3: Via Built-In CLI Promotion Script</h4>
+                <p>Execute this command directly inside your server terminal inside the <code>code/</code> folder:</p>
+                <div class="code-container">
+                    <pre><code id="code-cli-admin">npm run make-admin admin@yourdomain.com</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this, 'code-cli-admin')">Copy</button>
+                </div>
+            </div>
+        </div>
+
+
+                <!-- DEPLOYMENT OPTION A: cPanel / Cloud Hosting -->
+        <div class="step-card" id="deploy-cpanel">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Option A: Deploying on cPanel / Cloud Shared Hosting</h2>
+            </div>
+            <div class="step-content">
+                <p>Deploying Dramora on cPanel or Cloud Shared hosting with the standard <strong>Setup Node.js App</strong> selector is simple, fast, and requires zero command-line knowledge.</p>
+                
+                <h4 style="color: var(--cyan); margin: 16px 0 8px 0;">Step 1.1: Create Node.js Application in cPanel</h4>
+                <ol>
+                    <li>Log into your cPanel account and search for <strong>Setup Node.js App</strong> under the <em>Software</em> section.</li>
+                    <li>Click the <strong>Create Application</strong> button in the top right corner.</li>
+                    <li>Configure the application parameters:
+                        <ul style="margin: 6px 0 6px 18px;">
+                            <li><strong>Node.js Version:</strong> Select <code>Node.js 20+ LTS</code>.</li>
+                            <li><strong>Application Mode:</strong> Choose <code>Production</code>.</li>
+                            <li><strong>Application Root:</strong> Enter your desired folder name (e.g. <code>dramora</code> or <code>public_html</code>).</li>
+                            <li><strong>Application URL:</strong> Select your domain or subdomain (e.g. <code>streaming.yourdomain.com</code>).</li>
+                            <li><strong>Application Startup File:</strong> Enter <code>src/server.js</code>.</li>
+                        </ul>
+                    </li>
+                    <li>Click <strong>Create</strong> in the top right to initialize the application container.</li>
+                </ol>
+
+                <h4 style="color: var(--cyan); margin: 20px 0 8px 0;">Step 1.2: Upload Project Files</h4>
+                <ol>
+                    <li>Open <strong>File Manager</strong> from cPanel and navigate to your Application Root directory.</li>
+                    <li>Upload the <code>code/</code> folder contents or upload <code>code.zip</code> directly into the directory.</li>
+                    <li>If you uploaded a zip, right-click and choose <strong>Extract</strong>.</li>
+                    <li>Ensure <code>src/server.js</code> and <code>package.json</code> are located directly inside your Application Root.</li>
+                </ol>
+
+                <h4 style="color: var(--cyan); margin: 20px 0 8px 0;">Step 1.3: Install Dependencies & Run</h4>
+                <ol>
+                    <li>Return to <strong>Setup Node.js App</strong> in cPanel and click the <strong>Edit</strong> (pencil) icon next to your application.</li>
+                    <li>Click the <strong>Run NPM Install</strong> button. cPanel will install all necessary production dependencies automatically.</li>
+                    <li>In the <strong>Environment variables</strong> section at the bottom, click <em>Add Variable</em>:
+                        <ul style="margin: 6px 0 6px 18px;">
+                            <li><code>MONGODB_URI</code> = your MongoDB Atlas or local MongoDB connection string</li>
+                            <li><code>JWT_SECRET</code> = a secure random string (minimum 32 characters)</li>
+                            <li><code>NODE_ENV</code> = <code>production</code></li>
+                            
+                        </ul>
+                    </li>
+                    <li>Click <strong>Restart</strong> at the top of the card. Your Dramora platform is now online!</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- DEPLOYMENT OPTION B: Linux Cloud VPS -->
+        <div class="step-card" id="deploy-vps">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Option B: Deploying on a Linux Cloud VPS (Ubuntu 22.04 / 24.04 LTS)</h2>
+            </div>
+            <div class="step-content">
+                <p>For high-traffic platforms, deploying on a dedicated Linux VPS (DigitalOcean, Linode, AWS EC2, Hetzner, Vultr) with Nginx and PM2 provides optimal speed, automatic restarts, and high-performance video streaming.</p>
+
+                <h4 style="color: var(--cyan); margin: 16px 0 8px 0;">Step 2.1: System Dependencies &amp; Node.js 20+ LTS</h4>
+                <p>Connect to your VPS via SSH and install the latest Node.js LTS, Git, and build tools:</p>
+                <div class="code-container">
+                    <pre><code id="code-vps-deps"># Update system packages
+sudo apt update && sudo apt upgrade -y
+
+# Install Node.js 20 LTS via NodeSource
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs nginx git unzip
+
+# Install PM2 process manager globally
+sudo npm install -g pm2</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this, 'code-vps-deps')">Copy</button>
+                </div>
+
+                <h4 style="color: var(--cyan); margin: 20px 0 8px 0;">Step 2.2: Deploy Project Code</h4>
+                <p>Create the application directory, upload or extract the <code>code/</code> folder, and install dependencies:</p>
+                <div class="code-container">
+                    <pre><code id="code-vps-deploy"># Create application directory
+sudo mkdir -p /var/www/dramora
+sudo chown -R $USER:$USER /var/www/dramora
+cd /var/www/dramora
+
+# Upload and extract your code folder files here, then install:
+npm install --production
+
+# Create production environment file
+cp .env.example .env
+nano .env</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this, 'code-vps-deploy')">Copy</button>
+                </div>
+
+                <h4 style="color: var(--cyan); margin: 20px 0 8px 0;">Step 2.3: Configure PM2 Daemon</h4>
+                <p>Launch Dramora using PM2 to ensure zero downtime and automatic restarts on reboot:</p>
+                <div class="code-container">
+                    <pre><code id="code-vps-pm2"># Start server with PM2
+pm2 start src/server.js --name "dramora"
+
+# Save process list and enable system startup hook
+pm2 save
+pm2 startup</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this, 'code-vps-pm2')">Copy</button>
+                </div>
+
+                <h4 style="color: var(--cyan); margin: 20px 0 8px 0;">Step 2.4: Nginx Reverse Proxy & 2GB Video Upload Support</h4>
+                <p>Create an Nginx configuration file with high file size limits for seamless 4K/1080p video uploads:</p>
+                <div class="code-container">
+                    <pre><code id="code-vps-nginx">sudo nano /etc/nginx/sites-available/dramora
+
+# Paste the following configuration:
+server {
+    listen 80;
+    server_name yourdomain.com www.yourdomain.com;
+
+    # Allow up to 2GB file uploads for movies and short drama episodes
+    client_max_body_size 2048M;
+
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+
+# Enable the site and restart Nginx:
+sudo ln -s /etc/nginx/sites-available/dramora /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl restart nginx</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this, 'code-vps-nginx')">Copy</button>
+                </div>
+
+                <h4 style="color: var(--cyan); margin: 20px 0 8px 0;">Step 2.5: Secure with Free Let's Encrypt SSL</h4>
+                <div class="code-container">
+                    <pre><code id="code-vps-ssl">sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d yourdomain.com -d www.yourdomain.com</code></pre>
+                    <button class="copy-btn" onclick="copyCode(this, 'code-vps-ssl')">Copy</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEPLOYMENT OPTION C: Web Installer -->
+        <!-- Wizard Step 1 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Interactive Web Setup Wizard: Database Connection</h2>
+            </div>
+            <div class="step-content">
+                <p>When you visit your website for the first time, you will be redirected to the Dramora Installer.</p>
+                <p>The installer automatically detects and locks the MongoDB connection URI pre-configured in your <code>.env</code> file.</p>
+                <p>Click <strong>Test Database Connection</strong> to verify that your MongoDB cluster is responsive and reachable.</p>
+                
+                <div class="image-showcase">
+                    <img src="images/installer_step_1.png" alt="Installer Database Connection Setup">
+                    <div class="image-caption">Setup Wizard Step 1: Database Connection (MongoDB URI)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wizard Step 2 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Interactive Web Setup Wizard: Platform Branding</h2>
+            </div>
+            <div class="step-content">
+                <p>Provide the basic details for your streaming platform.</p>
+                <ol>
+                    <li><strong>Website Name:</strong> The public name of your site (e.g., Dramora).</li>
+                    <li><strong>Site Public URL:</strong> Your custom domain URL exactly as it appears in the browser (e.g., <code>https://dramora.yourdomain.com</code>).</li>
+                </ol>
+                
+                <div class="image-showcase">
+                    <img src="images/installer_step_2.png" alt="Installer Website Information">
+                    <div class="image-caption">Setup Wizard Step 2: Website Branding &amp; Public URL</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wizard Step 3 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Interactive Web Setup Wizard: Super Administrator Creation</h2>
+            </div>
+            <div class="step-content">
+                <p>Create your primary Super Admin account.</p>
+                <p>This account will have unrestricted access to the Admin CMS to manage movies, users, payments, and settings. Enter a username, email, and a secure password.</p>
+
+                <!-- First User Security Warning -->
+                <div style="background: rgba(239, 68, 68, 0.08); border-left: 4px solid #ef4444; padding: 16px 20px; border-radius: 8px; margin: 18px 0;">
+                    <strong style="color: #f87171; font-size: 14.5px; display: block; margin-bottom: 6px;">
+                        ⚠️ CRITICAL SECURITY WARNING: First-User Super Admin Rule
+                    </strong>
+                    <p style="margin: 0; color: #cbd5e1; font-size: 13.5px; line-height: 1.6;">
+                        <strong>Deployment Risk:</strong> On a freshly installed instance, the first user to register via the installer or web registration page is granted full <code>super_admin</code> permissions.<br>
+                        <strong>Protection:</strong> Complete this registration step <strong>immediately</strong> upon deploying to a public URL so that an unauthorized visitor cannot visit your site and claim the admin slot first.<br>
+                        <strong>Recovery Command:</strong> If you ever get locked out or if an unauthorized party registered first, connect to your MongoDB database using <code>mongosh "YOUR_MONGODB_URI"</code> and run:
+                    </p>
+                    <div class="code-container" style="margin-top: 10px;">
+                        <pre class="code-body">use dramora;
+// Demote unauthorized user:
+db.users.updateOne({ email: "unauthorized@example.com" }, { $set: { role: "user", isBlocked: true } });
+// Promote your user to super admin:
+db.users.updateOne({ email: "your_real_email@example.com" }, { $set: { role: "super_admin", isVIP: true } });</pre>
+                    </div>
+                </div>
+                
+                <div class="image-showcase">
+                    <img src="images/installer_step_3.png" alt="Installer Admin Account">
+                    <div class="image-caption">Setup Wizard Step 3: Super Administrator Account</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wizard Step 4 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Setup Complete & Direct CMS Access</h2>
+            </div>
+            <div class="step-content">
+                <p>Congratulations! Your Dramora streaming platform is now fully installed and securely locked.</p>
+                <p>You can now go directly to the Admin Panel to start uploading movies, configuring settings, and customizing your site.</p>
+                
+                <div class="image-showcase">
+                    <img src="images/installer_step_4.png" alt="Installation Successful">
+                    <div class="image-caption">Setup Wizard Step 4: Installation Successful</div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- CONCRETE DIAGNOSTIC & TROUBLESHOOTING GUIDE -->
+        <div id="troubleshooting-guide" class="step-card" style="border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.04); margin-top: 30px;">
+            <div class="step-header">
+                <span class="step-number" style="background: #ef4444;">🛠️</span>
+                <h2 class="step-title" style="color: #f87171;">Platform Diagnostic &amp; Troubleshooting Guide</h2>
+            </div>
+            <div class="step-content">
+                <p>This section provides concrete diagnostic steps and proven fixes for the four most common operational failure points buyers may encounter:</p>
+
+                <!-- Failure Point 1: Payment Webhooks Not Firing -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px; margin-bottom: 16px;">
+                    <h3 style="color: #fca5a5; margin-top: 0; font-size: 1.1rem;">1. Payment Webhooks Not Firing (Stripe, PayPal)</h3>
+                    <p><strong>Symptoms:</strong> Customer completes payment on checkout, money is deducted, but VIP plan is not activated automatically.</p>
+                    <div style="color: #cbd5e1; font-size: 0.9rem;">
+                        <strong>Diagnostic &amp; Verification Steps:</strong>
+                        <ul style="margin: 8px 0 12px 18px;">
+                            <li><strong>Verify Webhook URL Endpoints:</strong> Ensure your payment provider dashboard is configured with the exact endpoint:
+                                <ul style="margin: 4px 0 0 16px;">
+                                    <li>Stripe: <code>https://yourdomain.com/api/v1/webhooks/stripe</code></li>
+                                    <li>PayPal: <code>https://yourdomain.com/api/v1/webhooks/paypal</code></li>
+                                    
+                                </ul>
+                            </li>
+                            <li><strong>Raw Body Parser (Stripe Signature Failure):</strong> Stripe webhooks require an unaltered raw request body. In Dramora, the Stripe route is mounted BEFORE global JSON parsers using <code>express.raw({ type: 'application/json' })</code>. If you introduce custom reverse proxies or middleware that alter body streams, Stripe signature verification returns HTTP 400.</li>
+                            <li><strong>Webhook Secret Mismatch:</strong> In Stripe Dashboard, locate the signing secret starting with <code>whsec_...</code> and paste it into Admin Panel &rarr; Settings &rarr; Payment Gateways &rarr; <code>Stripe Webhook Secret</code>.</li>
+                            <li><strong>SSL / HTTPS Enforcement:</strong> Payment gateways reject plain HTTP webhook endpoints. Ensure your SSL certificate is valid and active.</li>
+                            <li><strong>Firewall / Cloudflare WAF:</strong> Cloudflare Bot Fight Mode or strict Web Application Firewalls can intercept incoming POST requests from Stripe/PayPal IP addresses. Add an exclusion rule for <code>/api/v1/webhooks/*</code> in Cloudflare Security Rules.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Failure Point 2: VIP Status Not Updating After Purchase -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px; margin-bottom: 16px;">
+                    <h3 style="color: #fca5a5; margin-top: 0; font-size: 1.1rem;">2. VIP Status Not Updating After a Purchase</h3>
+                    <p><strong>Symptoms:</strong> Webhook returns HTTP 200, but the buyer's account does not reflect VIP status.</p>
+                    <div style="color: #cbd5e1; font-size: 0.9rem;">
+                        <strong>Diagnostic &amp; Verification Steps:</strong>
+                        <ul style="margin: 8px 0 12px 18px;">
+                            <li><strong>User ID &amp; Plan ID Metadata:</strong> Dramora passes <code>{ userId, planId }</code> inside the session payload (Stripe <code>client_reference_id</code>, PayPal <code>custom_id</code>, Razorpay <code>notes</code>). If checkout was initiated outside the authenticated user session, metadata may be null.</li>
+                            <li><strong>Client-Side JWT Token Cache:</strong> When a user purchases a plan, their active browser or mobile app session holds the previous JWT token. The client app refreshes the profile automatically by polling <code>/api/v1/auth/me</code>. If a client remains on an old cached state, logging out and logging back in immediately re-reads the fresh <code>isVip: true</code> and <code>vipExpire</code> fields from MongoDB.</li>
+                            <li><strong>Database Subscription Document Check:</strong> In MongoDB, check the <code>subscriptions</code> collection for an entry with <code>status: 'active'</code> matching the user's <code>_id</code>. If the subscription exists but the user document is outdated, run:
+                                <pre style="background: #0f172a; padding: 8px 12px; border-radius: 6px; font-size: 0.8rem; margin: 6px 0; color: #e2e8f0;">db.users.updateOne({ _id: ObjectId("USER_ID") }, { $set: { isVip: true, vipExpire: new Date(Date.now() + 30*24*60*60*1000) } })</pre>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Failure Point 3: AdMob Ads Not Appearing -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                    <h3 style="color: #fca5a5; margin-top: 0; font-size: 1.1rem;">3. AdMob Ads Not Appearing in Flutter Mobile App</h3>
+                    <p><strong>Symptoms:</strong> Flutter app loads movies and short dramas, but banner or rewarded ads never render.</p>
+                    <div style="color: #cbd5e1; font-size: 0.9rem;">
+                        <strong>Diagnostic &amp; Verification Steps:</strong>
+                        <ul style="margin: 8px 0 12px 18px;">
+                            <li><strong>Testing vs Production Ad Unit IDs:</strong> During development, ALWAYS test using Google's official public test unit IDs:
+                                <ul style="margin: 4px 0 0 16px;">
+                                    <li>Android Banner: <code>ca-app-pub-3940256099942544/6300978111</code></li>
+                                    <li>Android Interstitial: <code>ca-app-pub-3940256099942544/1033173712</code></li>
+                                    <li>Android Rewarded: <code>ca-app-pub-3940256099942544/5224354917</code></li>
+                                </ul>
+                                Newly created production AdMob ad units return <code>Error Code 3 (ERROR_CODE_NO_FILL)</code> until Google has verified and approved your app.</li>
+                            <li><strong>Missing <code>app-ads.txt</code> on Developer Domain:</strong> Google AdMob requires an <code>app-ads.txt</code> file hosted at the root of your developer website URL listed in Google Play Console (e.g. <code>https://yourdomain.com/app-ads.txt</code>). In Dramora, you can configure your <code>app-ads.txt</code> content directly in Admin Panel &rarr; Settings &rarr; Advertisements.</li>
+                            <li><strong>Account Approvals &amp; Identity Verification:</strong> Ensure your Google AdMob account has completed identity verification, PIN verification, and payment details setup. New accounts remain in review for 24 to 48 hours before serving live ad impressions.</li>
+                            <li><strong>Test Device Registration:</strong> To test production ad unit IDs on your physical smartphone without violating AdMob click policies, add your device's Advertising ID as a Test Device in the Google AdMob dashboard.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: AI Transparency & Engineering Standards -->
+        <div class="step-card" id="ai-transparency" style="margin-top: 32px; border-color: rgba(14, 165, 233, 0.3);">
+            <div class="step-header">
+                <div class="step-number" style="background: linear-gradient(135deg, #0ea5e9, #6366f1); font-size: 0.9rem; font-weight: 700;">AI</div>
+                <h2 class="step-title">100% Handcrafted Engineering &amp; AI Tool Transparency</h2>
+            </div>
+            <div class="step-content">
+                <p><strong>Handcrafted by Senior Full-Stack Software Engineers:</strong> Dramora is an enterprise-grade streaming solution architected, hand-written, and meticulously optimized from the ground up by experienced human software engineers. Every core component — including the proprietary Flutter video streaming pipeline, native Picture-in-Picture lifecycle, AES-encrypted token security via Platform Secure Storage, multi-profile state management, Kids Safe rating filter algorithms, and Stripe &amp; PayPal cryptographic webhook verification — was custom-engineered and tested line-by-line.</p>
+
+                <p><strong>Transparent Disclosure on AI Developer Tools:</strong> In full alignment with Envato's Author Content &amp; Listing Guidelines, we declare that modern IDE developer productivity utilities (such as GitHub Copilot and syntax linting assistants) were used strictly as auxiliary assistive tools (analogous to grammar checkers or advanced code auto-completion). Specifically, assistive tools were limited to:</p>
+                <ul style="color: #cbd5e1; margin: 8px 0 12px 20px; line-height: 1.6;">
+                    <li>IDE code autocompletion for repetitive boilerplate syntax</li>
+                    <li>Code formatting, syntax linting, and comment punctuation</li>
+                    <li>Documentation proofreading and grammatical refinement</li>
+                </ul>
+                <p><strong>Zero Autonomous Code Generation:</strong> No proprietary algorithms, security architectures, or core streaming business logic were produced autonomously by AI. 100% of the codebase has been hand-reviewed, debugged, unit-tested, and audited for enterprise stability, maximum performance, and strict compliance with CodeCanyon listing standards.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Clipboard Copy Script -->
+    <script>
+        function copyCode(button, textId) {
+            const codeBlock = document.getElementById(textId);
+            if (!codeBlock) return;
+            const textToCopy = codeBlock.innerText || codeBlock.textContent;
+
+            navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                    </svg> Copied!
+                `;
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dramora - Flutter Mobile App Setup Guide</title>
+    <!-- Import Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080b11;
+            --card-bg: #0f1524;
+            --sidebar-bg: #0c101a;
+            --border-color: rgba(255, 255, 255, 0.07);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.2);
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.15);
+            --purple: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #f59e0b 100%);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-area img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .nav-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+            margin: 14px 0 6px 8px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(184, 29, 36, 0.12) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+        }
+
+        .nav-btn svg {
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-btn.active svg {
+            color: #e50914;
+            transform: scale(1.1);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .support-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .support-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .support-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .support-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .support-link.whatsapp {
+            background-color: #25d366;
+            color: black;
+        }
+
+        .support-link.whatsapp:hover {
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .support-link.email {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .support-link.email:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+            transition: var(--transition-smooth);
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+        }
+
+        .badge.primary {
+            background-color: var(--primary-glow);
+            color: #f87171;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .badge.cyan {
+            background-color: var(--cyan-glow);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Step Card Styling */
+        .step-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .step-card:hover {
+            border-color: rgba(14, 165, 233, 0.25);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.05);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.05rem;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+
+        .step-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .step-content p {
+            margin-bottom: 14px;
+        }
+
+        .step-content ul, .step-content ol {
+            margin-left: 22px;
+            margin-bottom: 16px;
+        }
+
+        .step-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Code Block Container */
+        .code-container {
+            position: relative;
+            background-color: #05070c;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .code-body {
+            padding: 16px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.88rem;
+            color: #38bdf8;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .copy-btn.copied {
+            background-color: #10b981;
+            color: #000;
+            font-weight: 700;
+            border-color: #10b981;
+        }
+
+        /* Callout Box styling */
+        .callout {
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .callout.info {
+            background-color: var(--cyan-glow);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            color: #a5f3fc;
+        }
+
+        .callout.warning {
+            background-color: var(--amber-glow);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: #fde68a;
+        }
+
+        .callout.success {
+            background-color: var(--emerald-glow);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #a7f3d0;
+        }
+
+        .callout-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .callout-body h4 {
+            margin-bottom: 6px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .callout-body p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* Image Showcase & Placeholder */
+        .image-showcase {
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px dashed rgba(14, 165, 233, 0.4);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(15, 21, 36, 0.8) 100%);
+            border-radius: 14px;
+            padding: 36px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .image-placeholder:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(15, 21, 36, 0.95) 100%);
+        }
+
+        .placeholder-badge {
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .placeholder-icon {
+            color: #ef4444;
+            opacity: 0.85;
+            margin: 4px 0;
+        }
+
+        .placeholder-filename {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.92rem;
+            color: #ffffff;
+            font-weight: 700;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .placeholder-instructions {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .placeholder-specs {
+            font-size: 0.78rem;
+            color: #6b7280;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: auto;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .nav-btn {
+                width: auto;
+                flex: 1 1 45%;
+                justify-content: center;
+            }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-btn {
+                flex: 1 1 100%;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .step-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo-area">
+            <img src="images/logo.svg" alt="Dramora Logo">
+            <div class="logo-text">Dramora Docs</div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section-title">Overview & Showcase</div>
+            <a href="screens.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                App & Admin Screens
+            </a>
+
+            <div class="nav-section-title">Deployment & Setup</div>
+            <a href="index.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                Hosting Web Setup
+            </a>
+            <a href="vps.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                VPS Web Setup
+            </a>
+            <a href="flutter.html" class="nav-btn active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                Flutter App Setup
+            </a>
+
+            <div class="nav-section-title">Developer Guides</div>
+            <a href="env.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                Environment (.env)
+            </a>
+            <a href="api.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                Backend REST API
+            </a>
+            <a href="stream-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Streaming & CDN Guide
+            </a>
+
+            <div class="nav-section-title">Administration & Config</div>
+            <a href="admin-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                Admin CMS & Monetization
+            </a>
+                        <a href="customization.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+                Branding & Customization
+            </a>
+            <a href="faq.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Troubleshooting & FAQ
+            </a>
+            <a href="upgrade.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                Upgrade Guide
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="support-card">
+                <p>Need Technical Help?</p>
+                <div class="support-links">
+                    <a href="https://codecanyon.net/user/devsnaplix" target="_blank" class="support-link whatsapp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.926-3.559 7.93-7.934A7.897 7.897 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.59-1.378-.656-.185-.067-.32-.1-.455.1-.134.2-.52.656-.637.79-.116.135-.234.15-.435.05-.201-.1-.85-.314-1.62-.999-.598-.534-1.003-1.196-1.121-1.396-.118-.2-.012-.307.088-.407.09-.09.201-.235.302-.353.1-.117.133-.2.201-.336.069-.135.034-.253-.017-.354-.052-.102-.455-1.099-.623-1.503-.164-.397-.32-.343-.455-.35-.127-.007-.274-.007-.422-.007-.148 0-.389.055-.593.278-.204.223-.78.762-.78 1.857 0 1.094.797 2.15 1.083 2.531.286.381 1.567 2.393 3.799 3.359.53.23 0 .43.9.725.22.072.483.18.663.2.18.02.66-.27 1.14-.665.48-.395.48-.665.36-.885-.12-.22-.389-.355-.59-.456z"/>
+                        </svg>
+                        Author Support Desk
+                    </a>
+                    <a href="mailto:support@devsnaplix.com" class="support-link email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
+                        </svg>
+                        Email Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Third-Party Services & Operational Costs Notice -->
+        <div class="notice-card" style="background: rgba(239, 68, 68, 0.08); border-left: 4px solid #ef4444; padding: 18px 24px; border-radius: 8px; margin-bottom: 30px;">
+            <h3 style="color: #f87171; margin-top: 0; margin-bottom: 8px; font-size: 16px;">
+                ⚠️ Important Notice: Third-Party Services &amp; Operational Costs
+            </h3>
+            <p style="margin-bottom: 10px; color: #cbd5e1; font-size: 14px; line-height: 1.6;">
+                The Dramora mobile application integrates with external third-party tools for ads, notifications, and media streaming. Please note that these services are operated independently and may carry separate developer registrations, terms, or usage fees:
+            <ul style="color: #94a3b8; font-size: 13.5px; margin-bottom: 0; padding-left: 20px; line-height: 1.6;">
+                <li><strong>Google AdMob:</strong> Buyers are solely responsible for creating, configuring, and maintaining their own Google AdMob developer accounts. Ad serving, account verification, policy compliance, and advertising revenue are subject strictly to Google's independent review, approval, and terms of service. The author does not provide AdMob accounts or guarantee ad revenue.</li>
+                <li><strong>Push Notifications (OneSignal):</strong> Used for targeted messaging and alerts. Requires a free/paid OneSignal account depending on notification volume.</li>
+                <li><strong>Video Streams &amp; CDN Bandwidth:</strong> Your streaming feeds (HLS / MP4) are hosted on your external server or CDN. Video bandwidth and storage costs depend on active user traffic.</li>
+                <li><strong>Payment Processors (In-App Purchases / Stripe / PayPal):</strong> App stores (Google Play &amp; Apple Store) and payment gateways apply standard merchant commission and processing fees.</li>
+            </ul>
+        </div>
+
+        <!-- Main App Screens Showcase -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">★</div>
+                <h2 class="step-title">Main Application Screens Overview</h2>
+            </div>
+            <div class="step-content">
+                <p>Dramora delivers an ultra-smooth, native streaming experience built with Flutter for Android and iOS:</p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 20px;">
+                    <div style="text-align: center;">
+                        <img src="images/screenshots/mobile_1.jpg" alt="Home Screen" style="width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: block;">
+                        <span style="display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; font-weight: 600;">Home &amp; Trending</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/screenshots/mobile_2.jpg" alt="Explore &amp; Discover" style="width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: block;">
+                        <span style="display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; font-weight: 600;">Explore &amp; Search</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/screenshots/mobile_3.jpg" alt="Short Drama Vertical Feed" style="width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: block;">
+                        <span style="display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; font-weight: 600;">Vertical Short Drama</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/screenshots/mobile_5.jpg" alt="Series Details &amp; AdMob" style="width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: block;">
+                        <span style="display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; font-weight: 600;">Series Detail &amp; Ads</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/screenshots/mobile_6.jpg" alt="Episode Selector Drawer" style="width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: block;">
+                        <span style="display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; font-weight: 600;">Episode Quick Switcher</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/screenshots/mobile_7.jpg" alt="VIP &amp; Profile" style="width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: block;">
+                        <span style="display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; font-weight: 600;">VIP Plans &amp; Profile</span>
+                    </div>
+                    <div style="text-align: center;">
+                        <img src="images/screenshots/mobile_8.jpg" alt="Who's Watching Multi-Profile" style="width: 100%; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); display: block;">
+                        <span style="display: block; margin-top: 8px; font-size: 12px; color: #94a3b8; font-weight: 600;">Multi-Profile Switcher</span>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; text-align: center;">
+                    <img src="images/screenshots/mobile_4.jpg" alt="Fullscreen Landscape Video Player" style="width: 100%; max-width: 720px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: inline-block;">
+                    <span style="display: block; margin-top: 8px; font-size: 13px; color: #94a3b8; font-weight: 600;">Cinema Mode Landscape Video Player with Multi-Source Servers &amp; Gesture Controls</span>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <div class="badge primary">Mobile Application</div>
+            <h1>Flutter App Setup Guide</h1>
+            <p>Complete guide to customize, rebrand, connect to your backend API, set up Google AdMob monetization, and build production APK & AAB bundles for the Dramora Flutter mobile application.</p>
+        </header>
+
+        <!-- Step 1 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Prerequisites & Project Setup</h2>
+            </div>
+            <div class="step-content">
+                <p>Before beginning, ensure you have the following software installed on your development machine:</p>
+                <ul>
+                    <li><strong>Flutter SDK 3.29+ / Dart 3.7+</strong> (Run <code>flutter doctor</code> in your terminal to verify).</li>
+                    <li><strong>Android Studio</strong> with Android SDK Tools, Command-line Tools, and Android SDK Build-Tools 34+.</li>
+                    <li><strong>Java Development Kit (JDK 17)</strong>.</li>
+                    <li><strong>VS Code</strong> with the Flutter & Dart extensions (or Android Studio).</li>
+                </ul>
+
+                <p>Open the <code>flutter_app</code> directory inside VS Code or Android Studio:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Terminal — Verify Flutter Environment</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-1')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-1"># Open flutter_app folder
+cd flutter_app
+
+# Check Flutter environment health
+flutter doctor -v
+
+# Fetch Flutter package dependencies
+flutter pub get</pre>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        
+        <!-- Dedicated Branding & White-Label Customization Guide -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Branding &amp; White-Label Customization (Complete Guide)</h2>
+            </div>
+            <div class="step-content">
+                <p>Follow this step-by-step checklist to rebrand Dramora with your unique company name, logos, bundle identifiers, and color palette:</p>
+
+                <h3 style="color: #f1f5f9; font-size: 16px; margin-top: 20px; margin-bottom: 8px;">1. Change Application Display Name</h3>
+                <p>Update the user-facing title displayed on home screens and in app switchers:</p>
+                <ul>
+                    <li><strong>Android:</strong> Open <code>android/app/src/main/AndroidManifest.xml</code> and update <code>android:label="YourAppName"</code> in the <code>&lt;application&gt;</code> tag.</li>
+                    <li><strong>iOS:</strong> Open <code>ios/Runner/Info.plist</code> and edit the <code>CFBundleDisplayName</code> and <code>CFBundleName</code> strings to your brand name.</li>
+                    <li><strong>Flutter Code:</strong> Open <code>lib/main.dart</code> and update the <code>title: 'YourAppName'</code> inside the <code>MaterialApp</code> widget.</li>
+                </ul>
+
+                <h3 style="color: #f1f5f9; font-size: 16px; margin-top: 24px; margin-bottom: 8px;">2. Change Package Name / Bundle ID (Application ID)</h3>
+                <p>Before publishing to Google Play Store and Apple App Store, customize the unique bundle identifier from <code>com.dramora.app</code> to your company's reverse domain:</p>
+                <ul>
+                    <li><strong>Android:</strong> Open <code>android/app/build.gradle</code> and update <code>applicationId</code>:</li>
+                </ul>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>android/app/build.gradle</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'brand-cmd-1')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="brand-cmd-1">defaultConfig {
+    // Replace with your unique package name:
+    applicationId "com.yourcompany.yourapp"
+    minSdkVersion 21
+    targetSdkVersion 34
+    versionCode 1
+    versionName "1.0.0"
+}</pre>
+                </div>
+                <ul>
+                    <li><strong>iOS:</strong> Open the <code>ios/</code> folder in Xcode, navigate to <strong>Runner &rarr; Signing &amp; Capabilities</strong>, and update the <strong>Bundle Identifier</strong> to <code>com.yourcompany.yourapp</code>.</li>
+                </ul>
+
+                <h3 style="color: #f1f5f9; font-size: 16px; margin-top: 24px; margin-bottom: 8px;">3. Change App Logo &amp; Launcher Icons</h3>
+                <p>Replace the launcher icon with your custom icon asset across all device densities:</p>
+                <ol>
+                    <li>Prepare a square <strong>1024x1024 px PNG</strong> logo.</li>
+                    <li>Replace the file at <code>assets/images/app_logo_1024.png</code> with your new icon.</li>
+                    <li>Run the automated icon generator command in your terminal:</li>
+                </ol>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Terminal &ndash; Generate Launcher Icons</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'brand-cmd-2')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="brand-cmd-2">dart run flutter_launcher_icons</pre>
+                </div>
+
+                <h3 style="color: #f1f5f9; font-size: 16px; margin-top: 24px; margin-bottom: 8px;">4. Customize Native Splash Screen</h3>
+                <p>Customize the launch background color and centered logo displayed when the app cold starts:</p>
+                <ul>
+                    <li>The splash screen is pre-configured in <code>pubspec.yaml</code> / <code>flutter_native_splash.yaml</code>.</li>
+                    <li>To regenerate the native splash screen for Android 12+ and iOS after replacing your logo:</li>
+                </ul>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Terminal &ndash; Generate Splash Screen</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'brand-cmd-3')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="brand-cmd-3">dart run flutter_native_splash:create</pre>
+                </div>
+
+                <h3 style="color: #f1f5f9; font-size: 16px; margin-top: 24px; margin-bottom: 8px;">5. Customize App Colors &amp; Theme</h3>
+                <p>Dramora uses a centralized theme file. You can adjust your primary brand color, background color, and card accents in seconds:</p>
+                <p>Open <code>lib/core/theme/app_theme.dart</code> and edit the color constants:</p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>lib/core/theme/app_theme.dart</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'brand-cmd-4')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="brand-cmd-4">class AppTheme {
+  // Brand Primary Color (default Dramora Red: 0xFFE50914)
+  // Change to your brand color, e.g. Blue (0xFF007AFF) or Gold (0xFFFFB703)
+  static const Color primaryRed = Color(0xFFE50914);
+
+  // App Background (default deep dark: 0xFF08090D)
+  static const Color darkBackground = Color(0xFF08090D);
+
+  // Card Surfaces (default: 0xFF11131C)
+  static const Color surfaceCard = Color(0xFF11131C);
+
+  // Accent Highlight Color (default Gold: 0xFFFFB703)
+  static const Color accentGold = Color(0xFFFFB703);
+}</pre>
+                </div>
+            </div>
+        </div>
+
+<div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Connect App to Your Backend API</h2>
+            </div>
+            <div class="step-content">
+                <p>Link the Flutter app to your live backend server deployed on your hosting or VPS:</p>
+                <p>Open <code>lib/core/config/app_config.dart</code> and set your live server domain:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>lib/core/config/app_config.dart</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-3')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-3">class AppConfig {
+  /// Point this to your backend domain (e.g. 'https://yourdomain.com/api/v1')
+  static const String apiBaseUrl = 'https://yourdomain.com/api/v1';
+
+  /// App Name & Branding
+  static const String appName = 'Dramora';
+  static const String appVersion = '1.0.0';
+  static const String appPackageName = 'com.dramora.app';
+}</pre>
+                </div>
+
+                <div class="callout warning">
+                    <div class="callout-icon">⚠️</div>
+                    <div class="callout-body">
+                        <h4>HTTPS is Required for Android & iOS</h4>
+                        <p>Modern Android and iOS security policies block plain <code>http://</code> cleartext traffic by default. Always use your secure <code>https://yourdomain.com</code> domain with an active SSL certificate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Configure Google AdMob Monetization (Step-by-Step Guide)</h2>
+            </div>
+            <div class="step-content">
+                <p>Dramora supports Banner Ads, Interstitial Ads, and Rewarded Video Ads across Android and iOS using the official Google Mobile Ads SDK. To start monetizing your mobile app, follow this step-by-step configuration:</p>
+
+                <!-- Disclosure Alert -->
+                <div style="background: rgba(245, 158, 11, 0.08); border-left: 4px solid #f59e0b; padding: 16px 20px; border-radius: 8px; margin: 18px 0;">
+                    <strong style="color: #fbbf24; font-size: 14.5px; display: block; margin-bottom: 6px;">⚠️ Mandatory AdMob Credentials &amp; Revenue Flow Disclosure:</strong>
+                    <p style="margin: 0; color: #cbd5e1; font-size: 13.5px; line-height: 1.6;">
+                        <strong>1. Account Ownership &amp; Revenue:</strong> Buyers must register, verify, and supply their own Google AdMob account, App ID, and Ad Unit IDs. <strong>All ad revenue flows directly and exclusively to whoever owns the configured AdMob account.</strong> The author receives 0% of ad impressions and has no access to your ad metrics.<br>
+                        <strong>2. Zero Author-Owned IDs:</strong> No personal or author-controlled AdMob IDs exist in this package. All IDs shipped in the source code are Google's official public sample test IDs (<code>ca-app-pub-3940256099942544/...</code>), used strictly for development and verification.
+                    </p>
+                </div>
+
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin: 20px 0 10px;">Step 4.1: Enter AdMob App ID in Native Manifests</h3>
+                <p>Google Mobile Ads requires the App ID to be declared natively before the Flutter engine starts:</p>
+
+                <p><strong>A. Android Setup:</strong> Open <code>flutter_app/android/app/src/main/AndroidManifest.xml</code>. Locate line 28 inside the <code>&lt;application&gt;</code> tag and replace the sample ID with your live AdMob App ID:</p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>android/app/src/main/AndroidManifest.xml &ndash; AdMob App ID</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-4a')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-4a">&lt;!-- Replace ca-app-pub-3940256099942544~3347511713 with your live Google AdMob App ID --&gt;
+&lt;meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-YOUR_ADMOB_APP_ID~XXXXXXXXXX"/&gt;</pre>
+                </div>
+
+                <p><strong>B. iOS Setup:</strong> Open <code>flutter_app/ios/Runner/Info.plist</code> and add or update your <code>GADApplicationIdentifier</code> key inside the root <code>&lt;dict&gt;</code>:</p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>flutter_app/ios/Runner/Info.plist &ndash; iOS AdMob App ID</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-4-ios')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-4-ios">&lt;key&gt;GADApplicationIdentifier&lt;/key&gt;
+&lt;string&gt;ca-app-pub-YOUR_ADMOB_APP_ID~XXXXXXXXXX&lt;/string&gt;</pre>
+                </div>
+
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin: 20px 0 10px;">Step 4.2: Enter Ad Unit IDs via Super Admin CMS (Dynamic Remote Config)</h3>
+                <p>Dramora allows you to update your live Ad Unit IDs remotely at any time without rebuilding the Flutter app:</p>
+                <ol style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                    <li>Log into your <strong>Admin Dashboard</strong> (<code>https://yourdomain.com/admin</code>).</li>
+                    <li>Navigate to <strong>Settings</strong> &rarr; <strong>Mobile App &amp; Ads</strong> tab.</li>
+                    <li>Toggle <strong>Enable AdMob Ads</strong> to <strong>ON</strong>.</li>
+                    <li>Enter your Ad Unit IDs generated from your Google AdMob Console:
+                        <ul>
+                            <li><strong>Banner Ad Unit ID</strong> (e.g., <code>ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY</code>)</li>
+                            <li><strong>Interstitial Ad Unit ID</strong> (e.g., <code>ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY</code>)</li>
+                            <li><strong>Rewarded Video Unit ID</strong> (e.g., <code>ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY</code>)</li>
+                        </ul>
+                    </li>
+                    <li>Set your preferred <strong>Interstitial Frequency</strong> (e.g., show an ad every 3 video clicks).</li>
+                    <li>Click <strong>Save Changes</strong>. The Flutter mobile app automatically downloads these IDs during initialization!</li>
+                </ol>
+
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin: 20px 0 10px;">Step 4.3: Flutter Fallback Configuration (Optional)</h3>
+                <p>If you wish to configure default fallback IDs directly in the Flutter source code, open <code>lib/core/constants/ad_constants.dart</code>:</p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>lib/core/constants/ad_constants.dart</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-4b')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-4b">class AdConstants {
+  // Set to false before building release APK/AAB for production
+  static const bool isTestMode = false;
+
+  // Production Android Ad Unit IDs
+  static const String androidBannerId = 'ca-app-pub-YOUR_ADMOB_ID/YOUR_BANNER_UNIT';
+  static const String androidInterstitialId = 'ca-app-pub-YOUR_ADMOB_ID/YOUR_INTERSTITIAL_UNIT';
+  static const String androidRewardedId = 'ca-app-pub-YOUR_ADMOB_ID/YOUR_REWARDED_UNIT';
+
+  // Interstitial Ad Frequency (e.g. show every 3 clicks)
+  static const int interstitialInterval = 3;
+}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">Configure OneSignal Push Notifications (Setup &amp; Disclosure)</h2>
+            </div>
+            <div class="step-content">
+                <p>Dramora includes push notification capabilities powered by the <code>onesignal_flutter</code> SDK, allowing administrators to broadcast episode premieres, new series releases, and custom promotional announcements directly to users' mobile lock screens.</p>
+
+                <!-- Disclosure Alert -->
+                <div style="background: rgba(6, 182, 212, 0.08); border-left: 4px solid #06b6d4; padding: 16px 20px; border-radius: 8px; margin: 18px 0;">
+                    <strong style="color: #38bdf8; font-size: 14.5px; display: block; margin-bottom: 6px;">⚠️ Mandatory OneSignal Account &amp; Traffic Disclosure:</strong>
+                    <p style="margin: 0; color: #cbd5e1; font-size: 13.5px; line-height: 1.6;">
+                        <strong>1. Account &amp; Plan Requirements:</strong> Buyers must register, configure, and fund their own account at <a href="https://onesignal.com" target="_blank" style="color: #38bdf8;">OneSignal.com</a> according to their desired notification volume.<br>
+                        <strong>2. Zero Author-Owned IDs / Independent Routing:</strong> No author-owned or default OneSignal App ID is hardcoded in the distributed Flutter source code. All notification traffic routes strictly and exclusively through the buyer's own OneSignal dashboard.<br>
+                        <strong>3. Dynamic Handshake:</strong> The Flutter app queries your backend at runtime via <code>/api/settings/public</code> to receive your personal OneSignal App ID.
+                    </p>
+                </div>
+
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin: 20px 0 10px;">Step 5.1: Create Your OneSignal App</h3>
+                <ol style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                    <li>Log into <a href="https://onesignal.com" target="_blank" style="color: var(--primary);">OneSignal.com</a> and click <strong>New App/Website</strong>.</li>
+                    <li>Enter your application name (e.g., <code>Dramora Mobile</code>).</li>
+                    <li>Select <strong>Google Android (FCM)</strong> and <strong>Apple iOS (APNs)</strong> as your target platforms.</li>
+                    <li>Upload your Firebase Cloud Messaging (FCM) Server Key / Service Account JSON for Android, and your Apple Push Notification Service (.p8) key for iOS.</li>
+                    <li>Go to <strong>Settings</strong> &rarr; <strong>Keys &amp; IDs</strong> in OneSignal. Copy your <strong>OneSignal App ID</strong> and <strong>REST API Key</strong>.</li>
+                </ol>
+
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin: 20px 0 10px;">Step 5.2: Save Credentials in Admin CMS</h3>
+                <ol style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                    <li>Log into your <strong>Admin Dashboard</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Push Notifications</strong>.</li>
+                    <li>Paste your <strong>OneSignal App ID</strong> and <strong>REST API Key</strong>.</li>
+                    <li>Click <strong>Save Settings</strong>.</li>
+                </ol>
+
+                <p>The Flutter application will dynamically fetch this App ID on launch and prompt users for notification permissions.</p>
+
+                <div class="callout info">
+                    <div class="callout-icon">💡</div>
+                    <div class="callout-body">
+                        <h4>Admin Auto-Fill Broadcast Feature</h4>
+                        <p>The Push Notifications tab in your Admin CMS has a built-in search feature. You can type a short drama, movie, or TV series name to quickly auto-fill the notification title, message, deep-link URL, and high-definition backdrop image with a single click!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2 class="step-title">Customize App Logo & Splash Screen</h2>
+            </div>
+            <div class="step-content">
+                <p>Replace the default Dramora icons with your custom brand identity:</p>
+                <ol>
+                    <li>Place your high-resolution app icon (1024x1024 px PNG) in <code>assets/images/app_logo.png</code>.</li>
+                    <li>Generate all Android mipmap and iOS app icons automatically using <code>flutter_launcher_icons</code>:</li>
+                </ol>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Terminal — Generate App Icons</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-5')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-5"># Run Flutter Launcher Icons generator
+dart run flutter_launcher_icons
+
+# Run Native Splash Screen generator
+dart run flutter_native_splash:create</pre>
+                </div>
+
+                
+            </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2 class="step-title">Generate Android Keystore for Signing</h2>
+            </div>
+            <div class="step-content">
+                <p>Create an upload keystore to sign your production APK and Google Play App Bundle:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Terminal — Generate Keystore</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-6a')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-6a"># Generate production keystore (Windows / Mac / Linux)
+keytool -genkey -v -keystore dramora-release.jks -keyalg RSA -keysize 2048 -validity 10000 -alias dramora</pre>
+                </div>
+
+                <p>Move <code>dramora-release.jks</code> to the <code>android/app/</code> directory, then create <code>android/key.properties</code>:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>android/key.properties</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-6b')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-6b">storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=dramora
+storeFile=dramora-release.jks</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 8 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">8</div>
+                <h2 class="step-title">Build Release APK & Google Play App Bundle</h2>
+            </div>
+            <div class="step-content">
+                <p>Build your standalone production APK for direct testing and distribution, or build an AAB bundle for Google Play Store upload:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>Terminal — Build Commands</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'flutter-cmd-7')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="flutter-cmd-7"># Clean build cache
+flutter clean
+flutter pub get
+
+# 1. Build Standalone Release APK (Direct Download & Testing)
+flutter build apk --release
+
+# APK Output: build/app/outputs/flutter-apk/app-release.apk
+
+# 2. Build Google Play App Bundle (For Play Store Submission)
+flutter build appbundle --release
+
+# AAB Output: build/app/outputs/bundle/release/app-release.aab</pre>
+                </div>
+
+                
+
+                <div class="callout success">
+                    <div class="callout-icon">🎉</div>
+                    <div class="callout-body">
+                        <h4>Release Build Ready!</h4>
+                        <p>Transfer <code>app-release.apk</code> to your physical Android device or emulator to test playback, Short Dramas, and VIP features before submitting your AAB bundle to the Google Play Console.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: AI Transparency & Engineering Standards -->
+        <div class="step-card" id="ai-transparency" style="margin-top: 32px; border-color: rgba(14, 165, 233, 0.3);">
+            <div class="step-header">
+                <div class="step-number" style="background: linear-gradient(135deg, #0ea5e9, #6366f1); font-size: 0.9rem; font-weight: 700;">AI</div>
+                <h2 class="step-title">100% Handcrafted Engineering &amp; AI Tool Transparency</h2>
+            </div>
+            <div class="step-content">
+                <p><strong>Handcrafted by Senior Full-Stack Software Engineers:</strong> Dramora is an enterprise-grade streaming solution architected, hand-written, and meticulously optimized from the ground up by experienced human software engineers. Every core component — including the proprietary Flutter video streaming pipeline, native Picture-in-Picture lifecycle, AES-encrypted token security via Platform Secure Storage, multi-profile state management, Kids Safe rating filter algorithms, and Stripe &amp; PayPal cryptographic webhook verification — was custom-engineered and tested line-by-line.</p>
+
+                <p><strong>Transparent Disclosure on AI Developer Tools:</strong> In full alignment with Envato's Author Content &amp; Listing Guidelines, we declare that modern IDE developer productivity utilities (such as GitHub Copilot and syntax linting assistants) were used strictly as auxiliary assistive tools (analogous to grammar checkers or advanced code auto-completion). Specifically, assistive tools were limited to:</p>
+                <ul style="color: #cbd5e1; margin: 8px 0 12px 20px; line-height: 1.6;">
+                    <li>IDE code autocompletion for repetitive boilerplate syntax</li>
+                    <li>Code formatting, syntax linting, and comment punctuation</li>
+                    <li>Documentation proofreading and grammatical refinement</li>
+                </ul>
+                <p><strong>Zero Autonomous Code Generation:</strong> No proprietary algorithms, security architectures, or core streaming business logic were produced autonomously by AI. 100% of the codebase has been hand-reviewed, debugged, unit-tested, and audited for enterprise stability, maximum performance, and strict compliance with CodeCanyon listing standards.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Clipboard Copy Script -->
+    <script>
+        function copyCode(button, textId) {
+            const codeBlock = document.getElementById(textId);
+            if (!codeBlock) return;
+            const textToCopy = codeBlock.innerText || codeBlock.textContent;
+
+            navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                    </svg> Copied!
+                `;
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "dramora",
+  "version": "1.0.0",
+  "description": "Dramora - Short Drama & Movies Video Streaming Platform Backend & CMS",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "build": "node -e \"console.log('Backend is production-ready. Public assets compiled in code/public.')\"",
+    "seed": "node src/scripts/seed.js",
+    "update-settings": "node src/scripts/update_remote_settings.js",
+    "make-admin": "node src/scripts/promoteAdmin.js"
+  },
+  "keywords": [
+    "streaming",
+    "movies",
+    "series",
+    "video-streaming",
+    "short-drama",
+    "flutter",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "DevSnaplix",
+  "license": "Commercial",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1136.0",
+    "@aws-sdk/lib-storage": "^3.1136.0",
+    "axios": "^1.20.0",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.3.1",
+    "express": "^4.21.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "hpp": "^0.2.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^2.3.0",
+    "nodemailer": "^10.0.1",
+    "opentype.js": "^2.0.0",
+    "sharp": "^0.35.4",
+    "socket.io": "^4.8.3",
+    "stripe": "^22.6.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

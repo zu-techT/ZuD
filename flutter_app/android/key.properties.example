@@ -1,0 +1,11 @@
+# Dramora Google Play Store Release Keystore Configuration
+# 1. Generate your release keystore using keytool (included with JDK):
+#    keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+# 2. Place upload-keystore.jks in flutter_app/android/app/
+# 3. Rename this file to key.properties in flutter_app/android/
+# 4. Fill in the matching passwords and alias:
+
+keyAlias=upload
+keyPassword=YourKeyPasswordHere
+storePassword=YourStorePasswordHere
+storeFile=upload-keystore.jks

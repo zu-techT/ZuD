@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dramora - VPS Linux Web Setup Guide</title>
+    <!-- Import Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080b11;
+            --card-bg: #0f1524;
+            --sidebar-bg: #0c101a;
+            --border-color: rgba(255, 255, 255, 0.07);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.2);
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.15);
+            --purple: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #f59e0b 100%);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-area img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .nav-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+            margin: 14px 0 6px 8px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(184, 29, 36, 0.12) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+        }
+
+        .nav-btn svg {
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-btn.active svg {
+            color: #e50914;
+            transform: scale(1.1);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .support-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .support-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .support-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .support-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .support-link.whatsapp {
+            background-color: #25d366;
+            color: black;
+        }
+
+        .support-link.whatsapp:hover {
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .support-link.email {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .support-link.email:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+            transition: var(--transition-smooth);
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+        }
+
+        .badge.primary {
+            background-color: var(--primary-glow);
+            color: #f87171;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .badge.emerald {
+            background-color: var(--emerald-glow);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Server Specs Grid */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 24px 0 35px 0;
+        }
+
+        .spec-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+
+        .spec-box:hover {
+            border-color: rgba(14, 165, 233, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .spec-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .spec-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Step Card Styling */
+        .step-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .step-card:hover {
+            border-color: rgba(14, 165, 233, 0.25);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.05);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.05rem;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+
+        .step-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .step-content p {
+            margin-bottom: 14px;
+        }
+
+        .step-content ul, .step-content ol {
+            margin-left: 22px;
+            margin-bottom: 16px;
+        }
+
+        .step-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Code Block Container */
+        .code-container {
+            position: relative;
+            background-color: #05070c;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .code-body {
+            padding: 16px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.88rem;
+            color: #38bdf8;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .copy-btn.copied {
+            background-color: #10b981;
+            color: #000;
+            font-weight: 700;
+            border-color: #10b981;
+        }
+
+        /* Callout Box styling */
+        .callout {
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .callout.info {
+            background-color: var(--cyan-glow);
+            border: 1px solid rgba(6, 182, 212, 0.25);
+            color: #a5f3fc;
+        }
+
+        .callout.warning {
+            background-color: var(--amber-glow);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            color: #fde68a;
+        }
+
+        .callout.success {
+            background-color: var(--emerald-glow);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            color: #a7f3d0;
+        }
+
+        .callout-icon {
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .callout-body h4 {
+            margin-bottom: 6px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .callout-body p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* Image Showcase & Placeholder */
+        .image-showcase {
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px dashed rgba(14, 165, 233, 0.4);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(15, 21, 36, 0.8) 100%);
+            border-radius: 14px;
+            padding: 36px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .image-placeholder:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(15, 21, 36, 0.95) 100%);
+        }
+
+        .placeholder-badge {
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .placeholder-icon {
+            color: #ef4444;
+            opacity: 0.85;
+            margin: 4px 0;
+        }
+
+        .placeholder-filename {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.92rem;
+            color: #ffffff;
+            font-weight: 700;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .placeholder-instructions {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .placeholder-specs {
+            font-size: 0.78rem;
+            color: #6b7280;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: auto;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .nav-btn {
+                width: auto;
+                flex: 1 1 45%;
+                justify-content: center;
+            }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-btn {
+                flex: 1 1 100%;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .step-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo-area">
+            <img src="images/logo.svg" alt="Dramora Logo">
+            <div class="logo-text">Dramora Docs</div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section-title">Overview & Showcase</div>
+            <a href="screens.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                App & Admin Screens
+            </a>
+
+            <div class="nav-section-title">Deployment & Setup</div>
+            <a href="index.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                Hosting Web Setup
+            </a>
+            <a href="vps.html" class="nav-btn active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                VPS Web Setup
+            </a>
+            <a href="flutter.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                Flutter App Setup
+            </a>
+
+            <div class="nav-section-title">Developer Guides</div>
+            <a href="env.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                Environment (.env)
+            </a>
+            <a href="api.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                Backend REST API
+            </a>
+            <a href="stream-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Streaming & CDN Guide
+            </a>
+
+            <div class="nav-section-title">Administration & Config</div>
+            <a href="admin-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                Admin CMS & Monetization
+            </a>
+                        <a href="customization.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+                Branding & Customization
+            </a>
+            <a href="faq.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Troubleshooting & FAQ
+            </a>
+            <a href="upgrade.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                Upgrade Guide
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="support-card">
+                <p>Need Technical Help?</p>
+                <div class="support-links">
+                    <a href="https://codecanyon.net/user/devsnaplix" target="_blank" class="support-link whatsapp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.926-3.559 7.93-7.934A7.897 7.897 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.59-1.378-.656-.185-.067-.32-.1-.455.1-.134.2-.52.656-.637.79-.116.135-.234.15-.435.05-.201-.1-.85-.314-1.62-.999-.598-.534-1.003-1.196-1.121-1.396-.118-.2-.012-.307.088-.407.09-.09.201-.235.302-.353.1-.117.133-.2.201-.336.069-.135.034-.253-.017-.354-.052-.102-.455-1.099-.623-1.503-.164-.397-.32-.343-.455-.35-.127-.007-.274-.007-.422-.007-.148 0-.389.055-.593.278-.204.223-.78.762-.78 1.857 0 1.094.797 2.15 1.083 2.531.286.381 1.567 2.393 3.799 3.359.53.23 0 .43.9.725.22.072.483.18.663.2.18.02.66-.27 1.14-.665.48-.395.48-.665.36-.885-.12-.22-.389-.355-.59-.456z"/>
+                        </svg>
+                        Author Support Desk
+                    </a>
+                    <a href="mailto:support@devsnaplix.com" class="support-link email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
+                        </svg>
+                        Email Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <header>
+            <div class="badge primary">Ubuntu Server VPS</div>
+            <h1>Full Web Server Setup Guide</h1>
+            <p>Deploy your Dramora API, Database, and Web Frontend cleanly on a fresh Ubuntu 22.04 or 24.04 server in minutes using our automated installer.</p>
+        </header>
+
+        <!-- Server & Environment Requirements Card -->
+        <div class="step-card" style="border: 1px solid #10b981; background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(15, 21, 36, 1) 100%); margin-bottom: 30px;">
+            <div class="step-header">
+                <div class="step-number" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">⚡</div>
+                <h2 class="step-title" style="color: #34d399;">Server &amp; Environment Requirements</h2>
+            </div>
+            <div class="step-content">
+                <p>Before launching your VPS deployment, ensure your virtual private server meets these hardware and software specifications:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0;">
+                    <!-- Requirement 1: Backend Engine -->
+                    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 16px;">
+                        <div style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.2rem;">🟢</span> Node.js Runtime
+                        </div>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px;"><strong>Node.js:</strong> Node.js 20+ LTS (v20.x / v22.x LTS)</p>
+                        <p style="font-size: 0.85rem; color: #94a3b8;">Package Manager: NPM v9+ / PM2 (Process Manager)</p>
+                    </div>
+
+                    <!-- Requirement 2: PHP Clarification -->
+                    <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 10px; padding: 16px;">
+                        <div style="font-weight: 700; color: #f87171; font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.2rem;">🚫</span> PHP Not Required
+                        </div>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px;"><strong>PHP Version:</strong> Not Needed (0% PHP)</p>
+                        <p style="font-size: 0.85rem; color: #94a3b8;">100% Modern Node.js, Express, React 19 &amp; Flutter Full-Stack architecture.</p>
+                    </div>
+
+                    <!-- Requirement 3: Hardware Specs -->
+                    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 16px;">
+                        <div style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.2rem;">💻</span> Hardware (RAM / CPU / Disk)
+                        </div>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px;"><strong>RAM:</strong> 1 GB Minimum (2 GB+ Recommended for production)</p>
+                        <p style="font-size: 0.85rem; color: #94a3b8;">CPU: 1 vCPU Minimum (2+ vCPUs Recommended)<br>Disk: 10 GB+ SSD / NVMe Storage</p>
+                    </div>
+
+                    <!-- Requirement 4: Database -->
+                    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 16px;">
+                        <div style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.2rem;">🍃</span> Database
+                        </div>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px;"><strong>MongoDB:</strong> v5.0, v6.0, or v7.0+</p>
+                        <p style="font-size: 0.85rem; color: #94a3b8;">Local MongoDB service or Cloud MongoDB Atlas cluster</p>
+                    </div>
+
+                    <!-- Requirement 5: Web Server & Reverse Proxy -->
+                    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 16px;">
+                        <div style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.2rem;">⚙️</span> OS &amp; Proxy
+                        </div>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px;"><strong>OS:</strong> Ubuntu 20.04 / 22.04 / 24.04 LTS (or Debian 11/12)</p>
+                        <p style="font-size: 0.85rem; color: #94a3b8;">Reverse Proxy: Nginx + Free Let's Encrypt SSL (Certbot)</p>
+                    </div>
+
+                    <!-- Requirement 6: Mobile Client Build Tools -->
+                    <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 16px;">
+                        <div style="font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1.2rem;">📱</span> Android Client
+                        </div>
+                        <p style="font-size: 0.9rem; color: #cbd5e1; margin-bottom: 6px;"><strong>IDE:</strong> Android Studio Hedgehog (2023.1.1)+</p>
+                        <p style="font-size: 0.85rem; color: #94a3b8;">JDK: Java 17 or Java 21 (LTS)<br>Target SDK: Android 14 (API level 34)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Prepare Application Files</h2>
+            </div>
+            <div class="step-content">
+                <p>Log in to your VPS terminal via SSH. The first step is to create a folder directory dedicated to our application:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>VPS Terminal</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'vps-cmd-1')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <div class="code-body" id="vps-cmd-1">mkdir -p /var/www/dramora</div>
+                </div>
+
+                <p>Next, use an SFTP program (like FileZilla or WinSCP) or the command line to upload your downloaded <code>code.zip</code> file directly into this new directory (<code>/var/www/dramora</code>).</p>
+                
+                <p>Once uploaded, install the <code>unzip</code> tool and extract your files using the following commands:</p>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>VPS Terminal</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'vps-cmd-2')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <div class="code-body" id="vps-cmd-2">sudo apt-get update && sudo apt-get install -y unzip
+cd /var/www/dramora
+unzip code.zip</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Automated Installation Script</h2>
+            </div>
+            <div class="step-content">
+                <p>We provide an automated shell script that installs all prerequisites (Node.js, MongoDB 7.0, Nginx, PM2 processes) and configures SSL security for HTTPS.</p>
+                
+                <div class="callout info">
+                    <div class="callout-icon">ℹ️</div>
+                    <div class="callout-body">
+                        <h4>Find Codester Script Source</h4>
+                        <p>Locate the <code>install.txt</code> file in your downloaded Codester package before writing the script below.</p>
+                    </div>
+                </div>
+
+                <p><strong>Step 2.1: Create the script file:</strong> In your terminal, run the following command to edit a new script file:</p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>VPS Terminal</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'vps-cmd-3')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <div class="code-body" id="vps-cmd-3">nano install.sh</div>
+                </div>
+
+                <p><strong>Step 2.2: Paste content:</strong> Copy the full content inside your <code>install.txt</code> file and paste it into the editor screen. Press <code>Ctrl + X</code>, then <code>Y</code>, then <code>Enter</code> to save and exit.</p>
+
+                <p><strong>Step 2.3: Make executable and run:</strong> Run these commands to trigger the automated installation wizard. Input your custom domain name and admin email when prompted:</p>
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>VPS Terminal</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'vps-cmd-4')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" /></svg>
+                            Copy
+                        </button>
+                    </div>
+                    <div class="code-body" id="vps-cmd-4">chmod +x install.sh
+./install.sh</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Finalize Setup Wizard</h2>
+            </div>
+            <div class="step-content">
+                <p>When the shell script completes, it will output a Web Setup wizard link. Copy and visit this link on your web browser to finish creating the databases, admin account and system tables.</p>
+
+                <!-- Security Warning: First User Super Admin Rule -->
+                <div style="background: rgba(239, 68, 68, 0.08); border-left: 4px solid #ef4444; padding: 18px 22px; border-radius: 8px; margin: 20px 0;">
+                    <strong style="color: #f87171; font-size: 15px; display: flex; align-items: center; gap: 8px;">
+                        ⚠️ CRITICAL SECURITY NOTICE: First-User Super Admin Rule
+                    </strong>
+                    <p style="margin: 8px 0; color: #cbd5e1; font-size: 13.5px; line-height: 1.6;">
+                        <strong>Security Risk:</strong> In Dramora, the very first user account created via the web setup wizard or <code>/register</code> endpoint is automatically granted <code>super_admin</code> privileges without requiring manual database intervention.<br>
+                        <strong>Action Required:</strong> If you deploy to a publicly accessible IP or domain, <strong>complete your admin registration immediately</strong> upon starting the server. If an unknown party reaches your URL first, they could claim the Super Admin role.
+                    </p>
+                    <h4 style="color: #ffffff; font-size: 13.5px; margin: 12px 0 6px;">Super Admin Recovery Procedure:</h4>
+                    <p style="margin: 0 0 8px; color: #94a3b8; font-size: 13px;">If someone else claimed the admin slot first or you need to re-claim Super Admin access, run this command in your VPS terminal:</p>
+                    <div class="code-container" style="margin: 6px 0;">
+                        <pre class="code-body"># Connect to MongoDB shell
+mongosh "YOUR_MONGODB_URI"
+
+# Switch to database
+use dramora
+
+# Demote/block unauthorized user
+db.users.updateOne({ email: "unauthorized@example.com" }, { $set: { role: "user", isBlocked: true } });
+
+# Promote your real admin account
+db.users.updateOne({ email: "your_real_email@example.com" }, { $set: { role: "super_admin", isVIP: true, isBlocked: false } });</pre>
+                    </div>
+                </div>
+
+                <div class="callout success">
+                    <div class="callout-icon">🎉</div>
+                    <div class="callout-body">
+                        <h4>Automatic Server Configurations Configured</h4>
+                        <div class="check-grid">
+                            <div class="check-item">
+                                <div class="check-icon">✓</div>
+                                <div class="check-text">SSL Secure (HTTPS) Active</div>
+                            </div>
+                            <div class="check-item">
+                                <div class="check-icon">✓</div>
+                                <div class="check-text">MongoDB 7.0 Active</div>
+                            </div>
+                            <div class="check-item">
+                                <div class="check-icon">✓</div>
+                                <div class="check-text">PM2 Process Monitor Status</div>
+                            </div>
+                            <div class="check-item">
+                                <div class="check-icon">✓</div>
+                                <div class="check-text">Secure Database User Made</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Clipboard Copy Script -->
+    <script>
+        function copyCode(button, textId) {
+            const codeBlock = document.getElementById(textId);
+            if (!codeBlock) return;
+            const textToCopy = codeBlock.innerText || codeBlock.textContent;
+
+            navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                    </svg> Copied!
+                `;
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dramora - Troubleshooting & FAQ Guide</title>
+    <!-- Import Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080b11;
+            --card-bg: #0f1524;
+            --sidebar-bg: #0c101a;
+            --border-color: rgba(255, 255, 255, 0.07);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.2);
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.15);
+            --purple: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #f59e0b 100%);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-area img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .nav-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+            margin: 14px 0 6px 8px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(184, 29, 36, 0.12) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+        }
+
+        .nav-btn svg {
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-btn.active svg {
+            color: #e50914;
+            transform: scale(1.1);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .support-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .support-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .support-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .support-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .support-link.whatsapp {
+            background-color: #25d366;
+            color: black;
+        }
+
+        .support-link.whatsapp:hover {
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .support-link.email {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .support-link.email:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+            transition: var(--transition-smooth);
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+        }
+
+        .badge.cyan {
+            background-color: var(--cyan-glow);
+            color: #38bdf8;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* FAQ Item Styling */
+        .faq-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .faq-card:hover {
+            border-color: rgba(14, 165, 233, 0.25);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .faq-q-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--accent-gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .faq-answer {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            line-height: 1.7;
+            padding-left: 42px;
+        }
+
+        .faq-answer p {
+            margin-bottom: 10px;
+        }
+
+        .faq-answer ul, .faq-answer ol {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .faq-answer li {
+            margin-bottom: 6px;
+        }
+
+        /* Code Block Container */
+        .code-container {
+            position: relative;
+            background-color: #05070c;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 14px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .code-body {
+            padding: 12px 14px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.72rem;
+            padding: 3px 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .copy-btn.copied {
+            background-color: #10b981;
+            color: #000;
+            font-weight: 700;
+            border-color: #10b981;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: auto;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .nav-btn {
+                width: auto;
+                flex: 1 1 45%;
+                justify-content: center;
+            }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo-area">
+            <img src="images/logo.svg" alt="Dramora Logo">
+            <div class="logo-text">Dramora Docs</div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section-title">Overview & Showcase</div>
+            <a href="screens.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                App & Admin Screens
+            </a>
+
+            <div class="nav-section-title">Deployment & Setup</div>
+            <a href="index.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                Hosting Web Setup
+            </a>
+            <a href="vps.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                VPS Web Setup
+            </a>
+            <a href="flutter.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                Flutter App Setup
+            </a>
+
+            <div class="nav-section-title">Developer Guides</div>
+            <a href="env.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                Environment (.env)
+            </a>
+            <a href="api.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                Backend REST API
+            </a>
+            <a href="stream-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Streaming & CDN Guide
+            </a>
+
+            <div class="nav-section-title">Administration & Config</div>
+            <a href="admin-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                Admin CMS & Monetization
+            </a>
+                        <a href="customization.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+                Branding & Customization
+            </a>
+            <a href="faq.html" class="nav-btn active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Troubleshooting & FAQ
+            </a>
+            <a href="upgrade.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                Upgrade Guide
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="support-card">
+                <p>Need Technical Help?</p>
+                <div class="support-links">
+                    <a href="https://codecanyon.net/user/devsnaplix" target="_blank" class="support-link whatsapp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.926-3.559 7.93-7.934A7.897 7.897 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.59-1.378-.656-.185-.067-.32-.1-.455.1-.134.2-.52.656-.637.79-.116.135-.234.15-.435.05-.201-.1-.85-.314-1.62-.999-.598-.534-1.003-1.196-1.121-1.396-.118-.2-.012-.307.088-.407.09-.09.201-.235.302-.353.1-.117.133-.2.201-.336.069-.135.034-.253-.017-.354-.052-.102-.455-1.099-.623-1.503-.164-.397-.32-.343-.455-.35-.127-.007-.274-.007-.422-.007-.148 0-.389.055-.593.278-.204.223-.78.762-.78 1.857 0 1.094.797 2.15 1.083 2.531.286.381 1.567 2.393 3.799 3.359.53.23 0 .43.9.725.22.072.483.18.663.2.18.02.66-.27 1.14-.665.48-.395.48-.665.36-.885-.12-.22-.389-.355-.59-.456z"/>
+                        </svg>
+                        Author Support Desk
+                    </a>
+                    <a href="mailto:support@devsnaplix.com" class="support-link email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
+                        </svg>
+                        Email Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <header>
+            <div class="badge cyan">Support & Diagnostics</div>
+            <h1>Troubleshooting & FAQ</h1>
+            <p>Direct solutions to common deployment, database connection, streaming playback, AdMob monetization, and Flutter compilation issues.</p>
+        </header>
+
+        <!-- Q1 -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>MongoDB Connection Error (ECONNREFUSED or ServerSelectionError)</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Cause:</strong> Either the local MongoDB service is not running, or your MongoDB Atlas cluster has not whitelisted your server's IP address.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>If using local MongoDB on VPS: run <code>sudo systemctl restart mongod && sudo systemctl status mongod</code>.</li>
+                    <li>If using MongoDB Atlas: Log in to your Atlas account, go to <strong>Network Access</strong> &gt; <strong>IP Access List</strong>, and add <code>0.0.0.0/0</code> (Allow Access from Anywhere) or your server's static IP.</li>
+                    <li>Verify that your <code>MONGODB_URI</code> in <code>.env</code> has the correct username and password with special characters URL-encoded.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>Video Player Shows Black Screen or "Playback Error"</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Cause:</strong> CORS (Cross-Origin Resource Sharing) restrictions on the video host, Mixed Content (HTTP stream on HTTPS site), or invalid video codec.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li><strong>CORS:</strong> Ensure your video storage server (e.g. BunnyCDN, S3, or Nginx) includes the header <code>Access-Control-Allow-Origin: *</code>.</li>
+                    <li><strong>Mixed Content:</strong> Browsers and mobile apps block insecure <code>http://</code> video links if your site/app is running on <code>https://</code>. Ensure all stream URLs use <code>https://</code>.</li>
+                    <li><strong>HLS Chunk Accessibility:</strong> If using HLS, make sure all <code>.ts</code> chunk files in the playlist are publicly accessible and not behind an unauthorized referrer blocker.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>What video formats and streaming protocols are supported?</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Supported Formats:</strong> Dramora is engineered for low-latency, cross-platform video streaming across web and Flutter apps:</p>
+                <ol>
+                    <li><strong>HLS (.m3u8):</strong> Adaptive bitrate streaming recommended for movies, TV series, and vertical short dramas.</li>
+                    <li><strong>MP4:</strong> Standard progressive download video files for short dramas and clips.</li>
+                    <li><strong>Multi-Server Failover:</strong> Configure backup streaming URLs per title for seamless high-availability playback.</li>
+                    <li><strong>Direct CDN Integration:</strong> Seamlessly compatible with BunnyCDN, Cloudflare, AWS CloudFront, and custom storage.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>Flutter App: "CORS error" or "Connection Refused" when calling API</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Cause:</strong> <code>baseUrl</code> in Flutter app points to <code>localhost</code> or an invalid domain.</p>
+                <p><strong>Solution:</strong></p>
+                <ul>
+                    <li>Do NOT use <code>http://localhost:5000</code> or <code>http://127.0.0.1:5000</code> when running on a physical phone or emulator. Emulators cannot reach your computer's <code>localhost</code> directly.</li>
+                    <li>Use your live production URL: <code>https://yourdomain.com/api/v1</code> in <code>lib/core/config/app_config.dart</code>.</li>
+                    
+                </ul>
+            </div>
+        </div>
+
+        <!-- Q6: Payment Gateways Troubleshooting -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>Payment Gateway Activation &amp; Webhook Verification Problems</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Stripe Activation &amp; Webhook Verification:</strong></p>
+                <ul>
+                    <li><strong>Issue: Orders remain in "Pending" status after checkout:</strong> The Stripe Webhook is not reaching your server. In your Stripe Developer Dashboard, go to <strong>Webhooks</strong> &rarr; <strong>Add Endpoint</strong>. Set URL to: <code>https://yourdomain.com/api/v1/webhooks/stripe</code>. Select the event: <code>checkout.session.completed</code>.</li>
+                    <li><strong>Issue: "Webhook signature verification failed":</strong> Copy the <em>Signing Secret</em> (starts with <code>whsec_...</code>) from Stripe and paste it into your <code>.env</code> as <code>STRIPE_WEBHOOK_SECRET=whsec_...</code>, then restart the backend (<code>pm2 restart dramora-server</code>).</li>
+                    <li><strong>Issue: Test Mode vs Live Mode Mismatch:</strong> Never mix test public keys (<code>pk_test_...</code>) with live secret keys (<code>sk_live_...</code>). Both keys in Admin CMS / <code>.env</code> must belong to the exact same mode.</li>
+                </ul>
+
+                <p style="margin-top: 14px;"><strong>PayPal Activation:</strong></p>
+                <ul>
+                    <li><strong>Issue: Sandbox vs Production:</strong> When going live, toggle <em>PayPal Sandbox Mode</em> to <strong>Disabled</strong> in Admin Settings and supply live credentials created under a PayPal Verified Business account.</li>
+                    <li><strong>Webhook Listener:</strong> Ensure your PayPal App Webhook URL is set to <code>https://yourdomain.com/api/v1/webhooks/paypal</code> with event <code>BILLING.SUBSCRIPTION.ACTIVATED</code>.</li>
+                </ul>
+
+                <p style="margin-top: 14px;"><strong>Razorpay Activation:</strong></p>
+                <ul>
+                    <li><strong>Issue: Signature verification error:</strong> Verify that <code>RAZORPAY_KEY_ID</code> and <code>RAZORPAY_KEY_SECRET</code> entered in Admin CMS match your Razorpay Dashboard without leading or trailing whitespace.</li>
+                </ul>
+            </div>
+        </div>
+
+        
+        <!-- Q6.5: VIP Status Not Updating After Purchase -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>VIP Status Not Updating After Purchase &ndash; How to Diagnose</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Root Cause 1: Webhook Acknowledgment or Firewall Interception</strong></p>
+                <ul>
+                    <li>Check your payment dashboard (Stripe/PayPal &rarr; Webhooks) to verify that your server returned HTTP 200.</li>
+                    <li>If the response was 400, your <code>STRIPE_WEBHOOK_SECRET</code> does not match the dashboard signing secret.</li>
+                    <li>If Cloudflare or a VPS firewall blocked the webhook, whitelist <code>/api/v1/webhooks/*</code>.</li>
+                </ul>
+
+                <p style="margin-top: 10px;"><strong>Root Cause 2: Client Session JWT Caching</strong></p>
+                <ul>
+                    <li>The web and mobile apps authenticate using JWT tokens. When a payment completes, the frontend silently calls <code>/api/v1/auth/me</code> to refresh the profile.</li>
+                    <li>If an app was offline or cached the previous token, simply logging out and logging back in instantly refreshes the active VIP status from MongoDB.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Q7: Google AdMob Credential Rejection -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>Google AdMob Credential Rejection &amp; Ad Serving Errors</span>
+            </div>
+            <div class="faq-answer">
+                <p><strong>Symptom 1: Flutter app crashes immediately on launch with "The Google Mobile Ads SDK was initialized incorrectly"</strong></p>
+                <ul>
+                    <li><strong>Root Cause:</strong> Missing or invalid AdMob App ID in native platform manifests.</li>
+                    <li><strong>Android Fix:</strong> In <code>flutter_app/android/app/src/main/AndroidManifest.xml</code>, verify the meta-data tag exists inside <code>&lt;application&gt;</code>:
+                        <div class="code-container" style="margin: 8px 0;">
+                            <pre class="code-body">&lt;meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX"/&gt;</pre>
+                        </div>
+                    </li>
+                    <li><strong>iOS Fix:</strong> In <code>flutter_app/ios/Runner/Info.plist</code>, verify:
+                        <div class="code-container" style="margin: 8px 0;">
+                            <pre class="code-body">&lt;key&gt;GADApplicationIdentifier&lt;/key&gt;
+&lt;string&gt;ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX&lt;/string&gt;</pre>
+                        </div>
+                    </li>
+                </ul>
+
+                <p><strong>Symptom 2: AdMob error "No Fill (Error Code 3)" or Ads Not Showing</strong></p>
+                <ul>
+                    <li><strong>Account Approval Period:</strong> Newly created AdMob accounts take <strong>24 to 48 hours</strong> to get reviewed and approved by Google. Until approved, live ads will return "No Fill (Code 3)".</li>
+                    <li><strong>Test Mode vs Production:</strong> Always verify ads first using Google's official public test IDs (provided by default in Dramora source). Once test ads display correctly, replace them with your approved personal AdMob Unit IDs.</li>
+                    <li><strong>Missing app-ads.txt:</strong> Google AdMob requires an <code>app-ads.txt</code> file hosted at the root of your developer website (e.g. <code>https://yourdomain.com/app-ads.txt</code>). Place your Google publisher ID inside <code>code/public/app-ads.txt</code> to pass Google validation.</li>
+                </ul>
+
+                <p><strong>Symptom 3: Revenue &amp; Account Responsibility Disclosure</strong></p>
+                <div class="callout warning" style="margin-top: 10px;">
+                    <div class="callout-title">Important AdMob Disclosure</div>
+                    AdMob ad impressions and revenue flow exclusively to whoever holds the configured AdMob App ID and Ad Unit IDs. Buyers are responsible for creating, verifying, and maintaining their own independent Google AdMob account in compliance with Google's policies.
+                </div>
+            </div>
+        </div>
+
+        <!-- Q8: Super Admin Reset & First User Rule -->
+        <div class="faq-card">
+            <div class="faq-question">
+                <div class="faq-q-icon">?</div>
+                <span>Super Admin Access Recovery &amp; First-User Registration Security</span>
+            </div>
+            <div class="faq-answer">
+                <div class="callout warning" style="margin-bottom: 14px;">
+                    <div class="callout-title">First-User Super Admin Rule Security Alert</div>
+                    Upon fresh installation, the very first account registered via the <code>/register</code> web page or setup wizard is automatically granted <code>super_admin</code> rights. Always register your admin account immediately after deploying the server before publishing your domain publicly!
+                </div>
+                <p>If an unauthorized party claimed the admin slot first, or if you lost your password, run this recovery script directly in MongoDB to restore complete control:</p>
+                
+                <div class="code-container">
+                    <div class="code-header"><span>Terminal / mongosh &ndash; Super Admin Recovery Script</span><button class="copy-btn" onclick="copyCode(this, 'faq-admin-reset')">Copy Code</button></div>
+                    <pre class="code-body" id="faq-admin-reset"># 1. Connect to MongoDB shell
+mongosh "YOUR_MONGODB_URI"
+
+# 2. Switch to the Dramora database
+use dramora
+
+# 3. Demote and block any unauthorized user
+db.users.updateOne(
+  { email: "unauthorized_user@example.com" },
+  { $set: { role: "user", isBlocked: true } }
+);
+
+# 4. Promote your own registered email to Super Admin
+db.users.updateOne(
+  { email: "your_real_email@example.com" },
+  { $set: { role: "super_admin", isVIP: true, isBlocked: false } }
+);
+
+# 5. Verify the updated user record
+db.users.findOne({ email: "your_real_email@example.com" }, { email: 1, role: 1, isVIP: 1 });</pre>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Clipboard Copy Script -->
+    <script>
+        function copyCode(button, textId) {
+            const codeBlock = document.getElementById(textId);
+            if (!codeBlock) return;
+            const textToCopy = codeBlock.innerText || codeBlock.textContent;
+
+            navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                    </svg> Copied!
+                `;
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

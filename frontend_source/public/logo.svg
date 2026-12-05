@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" fill="none" width="260" height="64">
+  <defs>
+    <linearGradient id="obsidianBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141622"/>
+      <stop offset="55%" stop-color="#090A0F"/>
+      <stop offset="100%" stop-color="#050609"/>
+    </linearGradient>
+    <radialGradient id="sapphireGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#090A0F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dramoraSapphireGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="45%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="dramoraGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="8" width="48" height="48" rx="14" fill="url(#obsidianBg)"/>
+  <rect x="6" y="8" width="48" height="48" rx="14" fill="url(#sapphireGlow)"/>
+  <rect x="6" y="8" width="48" height="48" rx="14" stroke="url(#borderGrad)" stroke-width="1.6"/>
+  <rect x="12" y="16" width="3.2" height="4.5" rx="1" fill="url(#dramoraGoldGrad)"/>
+  <rect x="12" y="22.5" width="3.2" height="4.5" rx="1" fill="url(#dramoraGoldGrad)"/>
+  <rect x="12" y="29" width="3.2" height="4.5" rx="1" fill="url(#dramoraGoldGrad)"/>
+  <rect x="18" y="14" width="28" height="21" rx="5.5" fill="url(#dramoraSapphireGrad)"/>
+  <path d="M28.5 18.8C27.6 18.3 26.5 18.9 26.5 20V29C26.5 30.1 27.6 30.7 28.5 30.2L36.5 25.7C37.4 25.2 37.4 23.8 36.5 23.3L28.5 18.8Z" fill="#FFFFFF"/>
+  <text x="26.5" y="49" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="900" letter-spacing="1" text-anchor="middle" fill="#FFFFFF">D</text>
+  <path d="M34.2 41.8C33.6 41.5 33 41.9 33 42.6V47.4C33 48.1 33.6 48.5 34.2 48.2L38.4 45.8C39 45.5 39 44.5 38.4 44.2L34.2 41.8Z" fill="url(#dramoraGoldGrad)"/>
+  <text x="66" y="38" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="900" letter-spacing="-0.6" fill="#FFFFFF">Dram<tspan fill="#0EA5E9">ora</tspan></text>
+  <text x="67" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="8.2" font-weight="800" letter-spacing="2.8" fill="#F59E0B">SHORT DRAMAS &amp; VOD</text>
+</svg>

@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dramora - Backend REST API Documentation</title>
+    <!-- Import Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #080b11;
+            --card-bg: #0f1524;
+            --sidebar-bg: #0c101a;
+            --border-color: rgba(255, 255, 255, 0.07);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.2);
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --emerald: #10b981;
+            --emerald-glow: rgba(16, 185, 129, 0.15);
+            --amber: #f59e0b;
+            --amber-glow: rgba(245, 158, 11, 0.15);
+            --purple: #0ea5e9;
+            --accent-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 50%, #f59e0b 100%);
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Sidebar Navigation */
+        aside {
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 50;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo-area img {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.4);
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            background: linear-gradient(to right, #ffffff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        .nav-section-title {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+            margin: 14px 0 6px 8px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-grow: 1;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            width: 100%;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-btn.active {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(184, 29, 36, 0.12) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+        }
+
+        .nav-btn svg {
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-btn.active svg {
+            color: #e50914;
+            transform: scale(1.1);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .support-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(245, 158, 11, 0.05) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .support-card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .support-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .support-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .support-link.whatsapp {
+            background-color: #25d366;
+            color: black;
+        }
+
+        .support-link.whatsapp:hover {
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .support-link.email {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .support-link.email:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px;
+            flex-grow: 1;
+            padding: 40px;
+            max-width: 1200px;
+            transition: var(--transition-smooth);
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 14px;
+        }
+
+        .badge.purple {
+            background-color: rgba(14, 165, 233, 0.15);
+            color: #7dd3fc;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+
+        /* Step Card Styling */
+        .step-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .step-card:hover {
+            border-color: rgba(14, 165, 233, 0.25);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.05);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            font-size: 1.05rem;
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+
+        .step-content {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Endpoint Item */
+        .endpoint-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .method {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Fira Code', monospace;
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+        }
+
+        .method.get {
+            background-color: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .method.post {
+            background-color: rgba(59, 130, 246, 0.18);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .method.put {
+            background-color: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .method.delete {
+            background-color: rgba(239, 68, 68, 0.18);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .endpoint-path {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .auth-tag {
+            margin-left: auto;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+        }
+
+        /* Code Block Container */
+        .code-container {
+            position: relative;
+            background-color: #05070c;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid var(--border-color);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .code-body {
+            padding: 14px 16px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.5;
+        }
+
+        .copy-btn {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .copy-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .copy-btn.copied {
+            background-color: #10b981;
+            color: #000;
+            font-weight: 700;
+            border-color: #10b981;
+        }
+
+        /* Image Showcase & Placeholder */
+        .image-showcase {
+            margin: 24px 0;
+            text-align: center;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border: 2px dashed rgba(14, 165, 233, 0.4);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(15, 21, 36, 0.8) 100%);
+            border-radius: 14px;
+            padding: 36px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .image-placeholder:hover {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.08) 0%, rgba(15, 21, 36, 0.95) 100%);
+        }
+
+        .placeholder-badge {
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .placeholder-icon {
+            color: #ef4444;
+            opacity: 0.85;
+            margin: 4px 0;
+        }
+
+        .placeholder-filename {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.92rem;
+            color: #ffffff;
+            font-weight: 700;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 4px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .placeholder-instructions {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .placeholder-specs {
+            font-size: 0.78rem;
+            color: #6b7280;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .image-caption {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                height: auto;
+            }
+            .nav-menu {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .nav-btn {
+                width: auto;
+                flex: 1 1 45%;
+                justify-content: center;
+            }
+            main {
+                margin-left: 0;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <aside>
+        <div class="logo-area">
+            <img src="images/logo.svg" alt="Dramora Logo">
+            <div class="logo-text">Dramora Docs</div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-section-title">Overview & Showcase</div>
+            <a href="screens.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                App & Admin Screens
+            </a>
+
+            <div class="nav-section-title">Deployment & Setup</div>
+            <a href="index.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
+                Hosting Web Setup
+            </a>
+            <a href="vps.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
+                VPS Web Setup
+            </a>
+            <a href="flutter.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                Flutter App Setup
+            </a>
+
+            <div class="nav-section-title">Developer Guides</div>
+            <a href="env.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                Environment (.env)
+            </a>
+            <a href="api.html" class="nav-btn active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                Backend REST API
+            </a>
+            <a href="stream-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                Streaming & CDN Guide
+            </a>
+
+            <div class="nav-section-title">Administration & Config</div>
+            <a href="admin-guide.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                Admin CMS & Monetization
+            </a>
+                        <a href="customization.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
+                Branding & Customization
+            </a>
+            <a href="faq.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                Troubleshooting & FAQ
+            </a>
+            <a href="upgrade.html" class="nav-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                Upgrade Guide
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="support-card">
+                <p>Need Technical Help?</p>
+                <div class="support-links">
+                    <a href="https://codecanyon.net/user/devsnaplix" target="_blank" class="support-link whatsapp">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.977h.004c4.368 0 7.926-3.559 7.93-7.934A7.897 7.897 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.69-4.98c-.202-.101-1.194-.59-1.378-.656-.185-.067-.32-.1-.455.1-.134.2-.52.656-.637.79-.116.135-.234.15-.435.05-.201-.1-.85-.314-1.62-.999-.598-.534-1.003-1.196-1.121-1.396-.118-.2-.012-.307.088-.407.09-.09.201-.235.302-.353.1-.117.133-.2.201-.336.069-.135.034-.253-.017-.354-.052-.102-.455-1.099-.623-1.503-.164-.397-.32-.343-.455-.35-.127-.007-.274-.007-.422-.007-.148 0-.389.055-.593.278-.204.223-.78.762-.78 1.857 0 1.094.797 2.15 1.083 2.531.286.381 1.567 2.393 3.799 3.359.53.23 0 .43.9.725.22.072.483.18.663.2.18.02.66-.27 1.14-.665.48-.395.48-.665.36-.885-.12-.22-.389-.355-.59-.456z"/>
+                        </svg>
+                        Author Support Desk
+                    </a>
+                    <a href="mailto:support@devsnaplix.com" class="support-link email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z"/>
+                        </svg>
+                        Email Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <header>
+            <div class="badge purple">REST API Reference</div>
+            <h1>Backend REST API Documentation</h1>
+            <p>Comprehensive reference for all Dramora API endpoints, authentication headers, request payloads, and JSON response schemas for mobile and web clients.</p>
+        </header>
+
+        <!-- Authentication & Headers -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2 class="step-title">Authentication & Global Headers</h2>
+            </div>
+            <div class="step-content">
+                <p>Every request to the Dramora backend API must include standard JSON headers. Authenticated endpoints require a Bearer JWT token in the <code>Authorization</code> header:</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>HTTP Headers Template</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'api-headers')">Copy Code</button>
+                    </div>
+                    <pre class="code-body" id="api-headers">Content-Type: application/json
+Accept: application/json
+x-api-key: your_secure_random_api_key_here
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9... (Optional / As required)</pre>
+                </div>
+
+                <!-- API Key Lifecycle & Security -->
+                <h3 style="margin-top: 24px; color: #ffffff; font-size: 1.15rem;">API Key Lifecycle & Security</h3>
+                <p>The <code>x-api-key</code> header protects your API gateway against automated scrapers and unauthorized third-party clients:</p>
+                
+                <ul style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                    <li><strong>Key Location in Backend:</strong> Stored in your server environment file <code>/var/www/dramora/.env</code> as <code>API_SECRET_KEY</code>.</li>
+                    <li><strong>Key Location in Flutter App:</strong> Stored in <code>flutter_app/lib/core/config/app_config.dart</code> as <code>static const String apiKey = '...';</code>.</li>
+                </ul>
+
+                <h4 style="color: #ffffff; font-size: 1rem; margin-bottom: 8px;">Key Generation & Rotation Procedure:</h4>
+                <ol style="padding-left: 20px; color: var(--text-secondary); margin-bottom: 16px;">
+                    <li><strong>Generate a New Secure Key:</strong> Use OpenSSL or Node.js to generate a cryptographically strong 64-character hexadecimal key:
+                        <div class="code-container" style="margin-top: 8px;">
+                            <div class="code-header">
+                                <span>Terminal &ndash; Generate 64-Character Secret Key</span>
+                                <button class="copy-btn" onclick="copyCode(this, 'code-gen-key')">Copy</button>
+                            </div>
+                            <pre class="code-body" id="code-gen-key"># Using OpenSSL:
+openssl rand -hex 32
+
+# Or using Node.js:
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"</pre>
+                        </div>
+                    </li>
+                    <li><strong>Update Backend Environment:</strong> Open <code>.env</code> on your VPS or hosting dashboard and update <code>API_SECRET_KEY=your_new_generated_key</code>.</li>
+                    <li><strong>Reload Server Without Downtime:</strong> Run <code>pm2 reload dramora-server</code>. In-flight requests will complete while new connections use the updated key.</li>
+                    <li><strong>Update Flutter Client:</strong> Paste the new key into <code>app_config.dart</code> and compile your updated release APK/IPA.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Authentication Endpoints -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2 class="step-title">Authentication Endpoints</h2>
+            </div>
+            <div class="step-content">
+
+                <!-- POST /api/auth/register -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/auth/register</span>
+                        <span class="auth-tag">Public</span>
+                    </div>
+                    <p>Register a new user account. The first registered user automatically receives Super Admin privileges.</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Request Body</span></div>
+                        <pre class="code-body">{
+  "name": "Alex Morgan",
+  "email": "user@example.com",
+  "password": "Password123!"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- POST /api/auth/login -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/auth/login</span>
+                        <span class="auth-tag">Public</span>
+                    </div>
+                    <p>Authenticate with email & password to obtain a JWT token and user profile.</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (200 OK)</span></div>
+                        <pre class="code-body">{
+  "success": true,
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "_id": "651a9f123bc45e6789012345",
+    "name": "Alex Morgan",
+    "email": "user@example.com",
+    "role": "admin",
+    "isSuperAdmin": true,
+    "isVIP": true,
+    "vipExpiry": null
+  }
+}</pre>
+                    </div>
+                </div>
+
+                <!-- GET /api/auth/me -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/auth/me</span>
+                        <span class="auth-tag">Bearer JWT</span>
+                    </div>
+                    <p>Fetch the currently authenticated user's session profile, role, and active VIP status.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Movies & Series Endpoints -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2 class="step-title">Movies & Series Catalog &amp; Filter Specifications</h2>
+            </div>
+            <div class="step-content">
+
+                <!-- GET /api/v1/movies -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/v1/movies?page=1&amp;limit=20&amp;genre=action&amp;sort=rating</span>
+                        <span class="auth-tag">Public</span>
+                    </div>
+                    <p>Retrieve paginated movies with comprehensive filtering, sorting, and regex text search parameters.</p>
+
+                    <h4 style="color: #38bdf8; margin: 14px 0 8px 0; font-size: 0.95rem;">Accepted Filter &amp; Query Parameters:</h4>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; color: #cbd5e1; margin-bottom: 14px;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; color: #f8fafc;">
+                                <th style="padding: 6px 8px;">Parameter</th>
+                                <th style="padding: 6px 8px;">Type</th>
+                                <th style="padding: 6px 8px;">Accepted Values &amp; Constraints</th>
+                                <th style="padding: 6px 8px;">Default</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">genre</td>
+                                <td style="padding: 6px 8px;">String</td>
+                                <td style="padding: 6px 8px;">MongoDB ObjectId (e.g. <code>651a9f...</code>), case-insensitive slug (e.g. <code>action</code>, <code>comedy</code>, <code>drama</code>, <code>sci-fi</code>, <code>horror</code>, <code>romance</code>, <code>thriller</code>, <code>animation</code>, <code>adventure</code>, <code>crime</code>, <code>documentary</code>, <code>family</code>, <code>fantasy</code>, <code>history</code>, <code>mystery</code>, <code>war</code>, <code>western</code>), or <code>'all'</code></td>
+                                <td style="padding: 6px 8px; font-style: italic;">none (all)</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">sort</td>
+                                <td style="padding: 6px 8px;">String</td>
+                                <td style="padding: 6px 8px;"><code>rating</code> (highest rating first), <code>views</code> or <code>trending</code> (most views first), <code>year</code> or <code>newest</code> (latest release year first), <code>title</code> (alphabetical A-Z)</td>
+                                <td style="padding: 6px 8px; font-style: italic;">createdAt: -1</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">page</td>
+                                <td style="padding: 6px 8px;">Integer</td>
+                                <td style="padding: 6px 8px;">Positive integer &ge; 1</td>
+                                <td style="padding: 6px 8px;">1</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">limit</td>
+                                <td style="padding: 6px 8px;">Integer</td>
+                                <td style="padding: 6px 8px;">Items per page (1 to 100 recommended)</td>
+                                <td style="padding: 6px 8px;">20</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">year</td>
+                                <td style="padding: 6px 8px;">String</td>
+                                <td style="padding: 6px 8px;">Exact year (<code>2024</code>), year range (<code>2020-2024</code>), or prefix (<code>pre-2000</code>)</td>
+                                <td style="padding: 6px 8px; font-style: italic;">none</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">minRating</td>
+                                <td style="padding: 6px 8px;">Float</td>
+                                <td style="padding: 6px 8px;">Float from 0.0 to 10.0 (filters <code>rating &ge; minRating</code>)</td>
+                                <td style="padding: 6px 8px; font-style: italic;">none</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">quality</td>
+                                <td style="padding: 6px 8px;">String</td>
+                                <td style="padding: 6px 8px;"><code>'4K UHD'</code>, <code>'1080p FHD'</code>, <code>'720p HD'</code>, <code>'480p SD'</code></td>
+                                <td style="padding: 6px 8px; font-style: italic;">none</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">search</td>
+                                <td style="padding: 6px 8px;">String</td>
+                                <td style="padding: 6px 8px;">Case-insensitive regex matching <code>title</code>, <code>description</code>, or <code>cast.name</code></td>
+                                <td style="padding: 6px 8px; font-style: italic;">none</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 6px 8px; font-family: monospace; color: #a5f3fc;">status</td>
+                                <td style="padding: 6px 8px;">String</td>
+                                <td style="padding: 6px 8px;"><code>'published'</code>, <code>'draft'</code>, <code>'all'</code> (Public requests default to published)</td>
+                                <td style="padding: 6px 8px; font-style: italic;">published</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (200 OK)</span></div>
+                        <pre class="code-body">{
+  "success": true,
+  "count": 20,
+  "total": 142,
+  "totalPages": 8,
+  "currentPage": 1,
+  "data": [
+    {
+      "_id": "651a9f...",
+      "title": "CyberRunner 2099",
+      "posterUrl": "/uploads/images/cyberrunner-poster.webp",
+      "backdropUrl": "/uploads/images/cyberrunner-backdrop.webp",
+      "rating": 8.9,
+      "releaseYear": 2024,
+      "quality": "4K UHD",
+      "genres": [{ "_id": "651a8...", "name": "Action", "slug": "action" }],
+      "isVIP": false,
+      "views": 25410
+    }
+  ]
+}</pre>
+                    </div>
+                </div>
+
+                <!-- GET /api/v1/movies/:id -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/v1/movies/:id</span>
+                        <span class="auth-tag">Public</span>
+                    </div>
+                    <p>Retrieve full movie details, synopsis, cast members, subtitle tracks, and video player servers with protected streaming tokens.</p>
+                </div>
+
+                <!-- GET /api/v1/series/:id -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/v1/series/:id</span>
+                        <span class="auth-tag">Public</span>
+                    </div>
+                    <p>Fetch full TV series metadata including seasons, episodes count, genres, and cast.</p>
+                </div>
+
+                <!-- GET /api/v1/series/:id/seasons/:seasonNumber/episodes -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/v1/series/:id/seasons/:seasonNumber/episodes</span>
+                        <span class="auth-tag">Public</span>
+                    </div>
+                    <p>Fetch all episodes for a specific TV series season, including episode numbers, thumbnails, and durations.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Secure Video Streaming Endpoints & Signed Token Lifecycle -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2 class="step-title">Video Stream Security &amp; Signed Token Lifecycle</h2>
+            </div>
+            <div class="step-content">
+                <p>Dramora protects media streams against content scraping, hotlinking, and direct file piracy using an HMAC-SHA256 signed URL token system.</p>
+
+                <h3 style="color: #38bdf8; margin: 18px 0 10px 0; font-size: 1.1rem;">Signed Token Lifecycle &amp; Security Architecture</h3>
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 16px; margin-bottom: 16px;">
+                    <ul style="margin-left: 18px; font-size: 0.9rem; color: #cbd5e1; line-height: 1.7;">
+                        <li><strong>Token Structure:</strong> <code>&lt;payload_base64url&gt;.&lt;hmac_sha256_signature&gt;</code> where the payload contains target media path <code>t</code>, expiration timestamp <code>exp</code>, random salt <code>rnd</code>, and optional client IP <code>ip</code>.</li>
+                        <li><strong>Token TTL (Time-To-Live):</strong> Configurable via Admin Settings &rarr; Video Security (default: <strong>24 hours</strong>).</li>
+                        <li><strong>Reusable Session Window:</strong> Signed tokens are <strong>reusable within their active expiration window</strong> (<code>Date.now() &le; exp</code>). Tokens are purposely NOT single-use so that video players can perform progressive byte-range downloads, seek scrubbing, and buffer chunks without issuing repeated API handshakes.</li>
+                        <li><strong>Anti-Tampering:</strong> Any alteration to the expiration timestamp or file path invalidates the HMAC signature and immediately halts playback.</li>
+                        <li><strong>Optional IP Binding:</strong> When <code>restrictIp</code> is enabled in Admin Settings, tokens are bound to the client's IPv4/IPv6 address.</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: #f59e0b; margin: 18px 0 10px 0; font-size: 1.1rem;">Mid-Stream Token Expiration &amp; Client Recovery Protocol</h3>
+                <div style="background: rgba(245, 158, 11, 0.05); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                    <p style="font-size: 0.9rem; color: #e2e8f0; margin: 0 0 10px 0;">If a user leaves a video paused or watches across token expiration, the video player seamlessly refreshes authorization via this recovery protocol:</p>
+                    <ol style="margin-left: 20px; font-size: 0.85rem; color: #cbd5e1; line-height: 1.7;">
+                        <li><strong>Server Rejection:</strong> When an expired token is accessed via <code>/api/v1/stream/video?token=...</code>, the server responds with <code>HTTP 403 Forbidden</code> and JSON <code>{ "valid": false, "reason": "Stream link has expired" }</code>.</li>
+                        <li><strong>Client Interception:</strong> The client video player (web Video.js/HLS.js or Flutter <code>video_player</code>) detects the HTTP 403 error event.</li>
+                        <li><strong>Silent Re-authorization:</strong> The client makes an authenticated background GET call to <code>/api/v1/movies/:id</code> or <code>/api/v1/short-dramas/:id</code> with the user's active JWT token.</li>
+                        <li><strong>Seamless Resumption:</strong> The server returns fresh signed URLs with a renewed 24-hour TTL. The video player updates its source URL and resumes playback from <code>currentTime</code> without user disruption.</li>
+                    </ol>
+                </div>
+
+                <!-- GET /api/v1/stream/video -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/v1/stream/video?token=:signedToken</span>
+                        <span class="auth-tag">Signed Token</span>
+                    </div>
+                    <p>Streams protected video content with full HTTP 206 Partial Content byte-range support for seamless video seeking.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Short Dramas Complete REST API Reference -->
+        <div class="step-card" style="border: 1px solid #ec4899; background: rgba(236, 72, 153, 0.03);">
+            <div class="step-header">
+                <div class="step-number" style="background: #ec4899;">🎬</div>
+                <h2 class="step-title" style="color: #f472b6;">Short Dramas &amp; Vertical Reels API Reference</h2>
+            </div>
+            <div class="step-content">
+                <p>Dramora features a first-class Short Dramas engine designed for mobile swipe-based vertical playback (short-form video / vertical short drama format), with sequential episode locking, daily rewarded ad unlocks, coin micro-transactions, and VIP auto-unlocking.</p>
+
+                <!-- GET /api/v1/short-dramas -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/v1/short-dramas</span>
+                        <span class="auth-tag">Public / Optional Auth</span>
+                    </div>
+                    <p>List all available short drama series, sorted by newest release. Returns series metadata, episode count, free preview episodes count, and the user's daily rewarded ad usage.</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (200 OK)</span></div>
+                        <pre class="code-body">{
+  "success": true,
+  "maxAds": 5,
+  "adsWatchedToday": 1,
+  "data": [
+    {
+      "_id": "6714a8b1...",
+      "title": "Billionaire's Secret Bride",
+      "description": "A whirlwind romance filled with hidden identities and dramatic encounters.",
+      "posterUrl": "/uploads/images/drama-1.webp",
+      "backdropUrl": "/uploads/images/drama-1-bg.webp",
+      "status": "Ongoing",
+      "freeEpisodesCount": 3,
+      "totalViews": 14250,
+      "totalLikes": 3820,
+      "episodes": [
+        {
+          "_id": "6714a8c2...",
+          "episodeNumber": 1,
+          "title": "Episode 1: The Unexpected Encounter",
+          "videoUrl": "/api/v1/stream/video?token=eyJ0I...",
+          "duration": 95,
+          "isFree": true,
+          "views": 4120,
+          "likes": 850
+        }
+      ]
+    }
+  ]
+}</pre>
+                    </div>
+                </div>
+
+                <!-- GET /api/v1/short-dramas/:id -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method get">GET</span>
+                        <span class="endpoint-path">/api/v1/short-dramas/:id</span>
+                        <span class="auth-tag">Public / Optional Auth</span>
+                    </div>
+                    <p>Fetch details and all episodes for a specific short drama. The server dynamically calculates the unlock status of each episode based on:
+                        <ul style="margin: 6px 0 0 18px; font-size: 0.85rem; color: #cbd5e1;">
+                            <li><strong>VIP Status:</strong> Active VIP users have <code>isUnlocked: true</code> for all episodes.</li>
+                            <li><strong>Free Episodes:</strong> Episodes index &lt; <code>freeEpisodesCount</code> are automatically unlocked.</li>
+                            <li><strong>Unlocked History:</strong> Episodes previously unlocked with coins or rewarded ads are marked <code>isUnlocked: true</code>.</li>
+                            <li><strong>Sequential Locking:</strong> If episode N-1 is locked, episode N is flagged with <code>isLockedSequentially: true</code>.</li>
+                        </ul>
+                    </p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (200 OK)</span></div>
+                        <pre class="code-body">{
+  "success": true,
+  "maxAds": 5,
+  "adsWatchedToday": 2,
+  "data": {
+    "_id": "6714a8b1...",
+    "title": "Billionaire's Secret Bride",
+    "freeEpisodesCount": 3,
+    "episodes": [
+      {
+        "_id": "ep_1",
+        "episodeNumber": 1,
+        "title": "Episode 1",
+        "videoUrl": "/api/v1/stream/video?token=...",
+        "isUnlocked": true,
+        "isLockedSequentially": false
+      },
+      {
+        "_id": "ep_4",
+        "episodeNumber": 4,
+        "title": "Episode 4",
+        "videoUrl": "/api/v1/stream/video?token=...",
+        "isUnlocked": false,
+        "isLockedSequentially": false
+      }
+    ]
+  }
+}</pre>
+                    </div>
+                </div>
+
+                <!-- POST /api/v1/short-dramas/:id/episodes/:episodeId/unlock -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/v1/short-dramas/:id/episodes/:episodeId/unlock</span>
+                        <span class="auth-tag">JWT Bearer Required</span>
+                    </div>
+                    <p>Unlock a locked short drama episode using either <strong>Rewarded Ads</strong> or <strong>Coins / Credits</strong>.</p>
+
+                    <h4 style="color: #38bdf8; margin: 12px 0 6px 0; font-size: 0.9rem;">Option A: Rewarded Ad Unlock Flow</h4>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin: 0 0 8px 0;">Client plays a Google AdMob Rewarded Video ad. Upon onUserEarnedReward callback, client sends:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Request Body</span></div>
+                        <pre class="code-body">{
+  "method": "ad"
+}</pre>
+                    </div>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (200 OK - Ad Unlock)</span></div>
+                        <pre class="code-body">{
+  "success": true,
+  "message": "Episode unlocked successfully via Rewarded Ad!",
+  "unlockMethod": "ad",
+  "adsUsed": 3,
+  "maxAds": 5,
+  "episodeId": "6714a8c2..."
+}</pre>
+                    </div>
+
+                    <h4 style="color: #38bdf8; margin: 16px 0 6px 0; font-size: 0.9rem;">Option B: Coin / Credit Microtransaction Unlock Flow</h4>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin: 0 0 8px 0;">Deduct coins directly from the user's wallet balance (e.g., 10 coins per episode):</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Request Body</span></div>
+                        <pre class="code-body">{
+  "method": "coin",
+  "coins": 10
+}</pre>
+                    </div>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (200 OK - Coin Unlock)</span></div>
+                        <pre class="code-body">{
+  "success": true,
+  "message": "Episode successfully unlocked using coins!",
+  "unlockMethod": "coin",
+  "coinsDeducted": 10,
+  "remainingCoins": 90,
+  "episodeId": "6714a8c2..."
+}</pre>
+                    </div>
+
+                    <h4 style="color: #38bdf8; margin: 16px 0 6px 0; font-size: 0.9rem;">Option C: VIP Unlimited Streaming Workflow</h4>
+                    <p style="font-size: 0.85rem; color: #cbd5e1;">Users holding an active VIP subscription bypass ad and coin requirements entirely. When an authenticated VIP user queries <code>GET /api/v1/short-dramas/:id</code>, the server automatically returns <code>isUnlocked: true</code> for all episodes.</p>
+                </div>
+
+                <!-- POST /api/v1/short-dramas/:id/view -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/v1/short-dramas/:id/view?episodeId=:episodeId</span>
+                        <span class="auth-tag">Public</span>
+                    </div>
+                    <p>Atomically increments the total view count for the drama and specific episode.</p>
+                </div>
+
+                <!-- POST /api/v1/short-dramas/:id/episodes/:episodeId/like -->
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method post">POST</span>
+                        <span class="endpoint-path">/api/v1/short-dramas/:id/episodes/:episodeId/like</span>
+                        <span class="auth-tag">JWT Bearer Required</span>
+                    </div>
+                    <p>Toggle like / unlike on a short drama episode: <code>{ "increment": true }</code>.</p>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- API Error Response Schemas (4xx & 5xx) -->
+        <div class="step-card">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2 class="step-title">API Error Responses & Schemas (4xx & 5xx)</h2>
+            </div>
+            <div class="step-content">
+                <p>Dramora returns standardized JSON error envelopes across all REST endpoints. Client applications can reliably parse the <code>code</code> and <code>error</code> properties to handle errors gracefully:</p>
+
+                <div class="code-container">
+                    <div class="code-header"><span>Standard Error Envelope Structure</span></div>
+                    <pre class="code-body">{
+  "success": false,
+  "error": "Human readable error description",
+  "code": "MACHINE_READABLE_ERROR_CODE",
+  "details": {}, // Optional extra context or field validation errors
+  "timestamp": "2026-10-20T19:30:00.000Z"
+}</pre>
+                </div>
+
+                <!-- 400 Bad Request -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);">400</span>
+                        <span class="endpoint-path">400 Bad Request</span>
+                    </div>
+                    <p>Returned when required request parameters are missing, malformed, or fail schema validation:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (400 Bad Request)</span></div>
+                        <pre class="code-body">{
+  "success": false,
+  "error": "Validation failed: 'email' must be a valid email address",
+  "code": "VALIDATION_ERROR",
+  "details": [
+    { "field": "email", "message": "Invalid format" },
+    { "field": "password", "message": "Password must be at least 6 characters" }
+  ]
+}</pre>
+                    </div>
+                </div>
+
+                <!-- 401 Unauthorized -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);">401</span>
+                        <span class="endpoint-path">401 Unauthorized</span>
+                    </div>
+                    <p>Returned when a protected endpoint is called without a valid JWT token, or the token has expired:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (401 Unauthorized)</span></div>
+                        <pre class="code-body">{
+  "success": false,
+  "error": "Authentication token is missing or has expired",
+  "code": "TOKEN_EXPIRED"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- 403 Forbidden - VIP Gated Streams -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4);">403</span>
+                        <span class="endpoint-path">403 Forbidden &ndash; VIP-Gated Stream</span>
+                    </div>
+                    <p>Returned by stream endpoints (e.g. <code>/api/stream/:mediaType/:id</code> or <code>/api/short-dramas/:id/episodes/:epNum/stream</code>) when the content requires an active VIP subscription and the user has not subscribed or their subscription has expired:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (403 Forbidden - VIP Required)</span></div>
+                        <pre class="code-body">{
+  "success": false,
+  "error": "Active VIP subscription required to access this episode",
+  "code": "VIP_SUBSCRIPTION_REQUIRED",
+  "requiresVip": true,
+  "contentId": "651a7b8e9f1234567890abcd",
+  "contentType": "short_drama_episode",
+  "episodeNumber": 4,
+  "upgradeUrl": "/subscription/plans"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- 404 Not Found -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(148, 163, 184, 0.2); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4);">404</span>
+                        <span class="endpoint-path">404 Not Found</span>
+                    </div>
+                    <p>Returned when the requested movie, drama, series episode, or user profile does not exist:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (404 Not Found)</span></div>
+                        <pre class="code-body">{
+  "success": false,
+  "error": "Media item with ID '651a7b8e...' not found in catalog",
+  "code": "RESOURCE_NOT_FOUND"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- 416 Range Not Satisfiable -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);">416</span>
+                        <span class="endpoint-path">416 Range Not Satisfiable</span>
+                    </div>
+                    <p>Returned during video progressive download when the HTTP <code>Range</code> header requests byte offsets outside the actual video file boundaries.</p>
+                </div>
+
+                <!-- 422 Unprocessable Entity -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);">422</span>
+                        <span class="endpoint-path">422 Unprocessable Entity</span>
+                    </div>
+                    <p>Returned when a request fails schema validation requirements:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (422 Unprocessable Entity)</span></div>
+                        <pre class="code-body">{
+  "success": false,
+  "error": "Invalid request parameters provided",
+  "code": "VALIDATION_FAILED"
+}</pre>
+                    </div>
+                </div>
+
+                <!-- 429 Too Many Requests -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);">429</span>
+                        <span class="endpoint-path">429 Too Many Requests</span>
+                    </div>
+                    <p>Returned when rate limiters detect excessive requests from an IP address:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (429 Too Many Requests)</span></div>
+                        <pre class="code-body">{
+  "success": false,
+  "error": "Rate limit exceeded. Please wait before attempting further requests",
+  "code": "RATE_LIMIT_EXCEEDED",
+  "retryAfterSeconds": 60
+}</pre>
+                    </div>
+                </div>
+
+                <!-- 500 & 502/504 Server Errors -->
+                <div class="endpoint-card" style="margin-top: 20px;">
+                    <div class="endpoint-header">
+                        <span class="method" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4);">5xx</span>
+                        <span class="endpoint-path">500 Internal Server Error &amp; 502/504 Gateway Errors</span>
+                    </div>
+                    <p>Returned when an unhandled server exception occurs, or when an external upstream CDN or media streaming server is unreachable:</p>
+                    <div class="code-container">
+                        <div class="code-header"><span>Response (502 Bad Gateway)</span></div>
+                        <pre class="code-body">{
+  "success": false,
+  "error": "Upstream media stream source server unreachable or returned invalid stream response",
+  "code": "UPSTREAM_STREAM_UNREACHABLE"
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Clipboard Copy Script -->
+    <script>
+        function copyCode(button, textId) {
+            const codeBlock = document.getElementById(textId);
+            if (!codeBlock) return;
+            const textToCopy = codeBlock.innerText || codeBlock.textContent;
+
+            navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+                const originalContent = button.innerHTML;
+                button.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                    </svg> Copied!
+                `;
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>

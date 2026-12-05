@@ -1,0 +1,24 @@
+# ==============================================================================
+# Dramora Security & Protection Rules (Apache / cPanel / LiteSpeed)
+# ==============================================================================
+
+# 1. Block Direct Access to Sensitive Files (.env, git, package.json, source files)
+<FilesMatch "^(\.env|\.git|package\.json|package-lock\.json|.*\.log|.*\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# 2. Prevent Directory Browsing
+Options -Indexes
+
+# 3. Force HTTPS Redirection (SSL)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
