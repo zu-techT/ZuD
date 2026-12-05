@@ -218,13 +218,14 @@ exports.setup = async (req, res) => {
       envContent = fs.readFileSync(envPath, "utf8");
     }
 
-    const jwtSecret = crypto.randomBytes(32).toString("hex");
+    const jwtSecret = process.env.JWT_SECRET || crypto.randomBytes(32).toString("hex");
+    const streamSecret = process.env.STREAM_SECRET_KEY || existingSettings.videoProtection?.secretKey || randomStreamSecret;
 
     const envUpdates = {
       IS_INSTALLED: "true",
       MONGODB_URI: mongoUri,
       JWT_SECRET: jwtSecret,
-      STREAM_SECRET_KEY: existingSettings.videoProtection?.secretKey || randomStreamSecret,
+      STREAM_SECRET_KEY: streamSecret,
       NODE_ENV: "production",
     };
 
@@ -248,6 +249,8 @@ exports.setup = async (req, res) => {
 
     process.env.IS_INSTALLED = "true";
     process.env.MONGODB_URI = mongoUri;
+    process.env.JWT_SECRET = jwtSecret;
+    process.env.STREAM_SECRET_KEY = streamSecret;
 
     res.json({ success: true, message: "Installation completed successfully. System is now locked." });
   } catch (error) {

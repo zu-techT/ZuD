@@ -1,12 +1,16 @@
 class AppConfig {
-  static const String apiBaseUrl = 'https://your-domain.com/api/v1';
-  static const String apiAccessKey = 'YOUR_API_ACCESS_KEY_HERE';
-
+  static const String apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://your-domain.com/api/v1',
+  );
+  static const String apiAccessKey = String.fromEnvironment(
+    'API_ACCESS_KEY',
+    defaultValue: 'dramora_u9mx9d9h3mt5wyvw6',
+  );
   static const String appName = 'Dramora';
   static const String appVersion = '1.1.0';
   static const int appVersionCode = 2;
   static const String appPackageName = 'com.devsnaplix.dramora';
-
   static const String defaultQuality = '4K UHD';
   static const bool autoPlay = true;
 
@@ -38,7 +42,6 @@ class AppConfig {
     if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
       return trimmed;
     }
-
     if (trimmed.startsWith('/data/') ||
         trimmed.startsWith('/storage/') ||
         trimmed.startsWith('file://') ||
